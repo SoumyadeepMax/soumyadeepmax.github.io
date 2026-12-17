@@ -1,0 +1,30 @@
+name: Post scheduled Bluesky videos
+# Bluesky has no scheduled posts, so this job publishes queued videos (bsqueue/) when due.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bluesky-post
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post due Bluesky videos
+        env:
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: python3 tools/bluesky_cloud_post.py
+      - name: Save results
+        run: |
+          git config user.name "plotpop-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bsqueue bsposted
+          git diff --cached --quiet || (git commit -m "Post scheduled Bluesky videos" && git pull --rebase -q && git push -q)
