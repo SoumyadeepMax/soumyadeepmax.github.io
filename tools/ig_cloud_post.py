@@ -6,6 +6,8 @@ The token is read from the IG_TOKEN secret and never printed."""
 import json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+from assets import release_asset
 
 API = "https://graph.facebook.com/v23.0"
 TOKEN, USER = os.environ["IG_TOKEN"], os.environ["IG_USER_ID"]
@@ -59,5 +61,5 @@ for f in sorted(Path("queue").glob("*.json")):
     Path("posted", f.name).write_text(json.dumps({"status": "posted", "id": mid, "permalink": link, "due": q["due"],
                                                   "posted": datetime.now(timezone.utc).isoformat()}, indent=2))
     f.unlink()
-    subprocess.run(["gh", "release", "delete-asset", "reels-queue", q["asset"], "--repo", os.environ["REPO"], "-y"])
+    release_asset(q["asset"])  # kept if the YouTube queue still needs the same file
     print(f"  posted: {link}", flush=True)

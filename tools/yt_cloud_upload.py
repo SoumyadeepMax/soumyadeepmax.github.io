@@ -1,0 +1,56 @@
+"""Upload queued PlotPop Shorts to YouTube (GitHub Actions). ytqueue/<project>.json:
+{"project","publish_at" (ISO with offset),"asset","title","description","tags"}.
+Uploads in publish_at order until the daily API quota runs out; scheduled with publishAt (private until then).
+If the slot is under 15 min away or passed, uploads public right away. Result -> ytposted/<project>.json.
+Credentials: YT_TOKEN secret (authorized-user JSON with refresh token); never printed."""
+import json, os, subprocess, sys, tempfile
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from google.oauth2.credentials import Credentials
+from google.auth.transport.requests import Request
+from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
+from googleapiclient.http import MediaFileUpload
+
+sys.path.insert(0, str(Path(__file__).parent))
+from assets import release_asset
+
+creds = Credentials.from_authorized_user_info(json.loads(os.environ["YT_TOKEN"]))
+creds.refresh(Request())
+yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+now = datetime.now(timezone.utc)
+Path("ytposted").mkdir(exist_ok=True)
+items = sorted(((json.loads(f.read_text(encoding="utf-8")), f) for f in Path("ytqueue").glob("*.json")),
+               key=lambda x: x[0]["publish_at"])
+for q, f in items:
+    when = datetime.fromisoformat(q["publish_at"])
+    late = when < now + timedelta(minutes=15)
+    status = {"privacyStatus": "public" if late else "private", "selfDeclaredMadeForKids": False, "embeddable": True}
+    if not late:
+        status["publishAt"] = when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    body = {"snippet": {"title": q["title"], "description": q["description"], "tags": q.get("tags", []),
+                        "categoryId": "23", "defaultLanguage": "en", "defaultAudioLanguage": "en"}, "status": status}
+    with tempfile.TemporaryDirectory() as td:
+        r = subprocess.run(["gh", "release", "download", "reels-queue", "-p", q["asset"], "-D", td, "--repo", os.environ["REPO"]])
+        if r.returncode:
+            print(f"{q['project']}: video file missing from release; skipping", flush=True); continue
+        print(f"Uploading {q['project']} for {q['publish_at']}{' (late: public now)' if late else ''}", flush=True)
+        req = yt.videos().insert(part="snippet,status", body=body,
+                                 media_body=MediaFileUpload(str(Path(td, q["asset"])), mimetype="video/mp4",
+                                                            chunksize=8 * 1024 * 1024, resumable=True))
+        try:
+            resp = None
+            while resp is None:
+                _, resp = req.next_chunk()
+        except HttpError as e:
+            msg = e.content.decode(errors="ignore")
+            if "quotaExceeded" in msg or "uploadLimitExceeded" in msg:
+                print("Daily YouTube quota reached; the rest wait for the next run.", flush=True); break
+            print(f"  failed: HTTP {e.resp.status}", flush=True); continue
+    url = f"https://youtube.com/shorts/{resp['id']}"
+    Path("ytposted", f.name).write_text(json.dumps({"status": "uploaded", "id": resp["id"], "url": url, "title": q["title"],
+        "publishAt": None if late else q["publish_at"], "privacy": status["privacyStatus"],
+        "uploaded": datetime.now(timezone.utc).isoformat(timespec="seconds")}, indent=2))
+    f.unlink()
+    release_asset(q["asset"])
+    print(f"  done: {url}", flush=True)
