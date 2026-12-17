@@ -7,7 +7,7 @@ on:
     - cron: "*/10 * * * *"
   push:
     branches: [main]
-    paths: ["queue/**", "thqueue/**", "bsqueue/**", "ytqueue/**"]
+    paths: ["queue/**", "thqueue/**", "bsqueue/**", "pinqueue/**", "ytqueue/**"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -29,6 +29,8 @@ jobs:
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          PIN_TOKEN: ${{ secrets.PIN_TOKEN }}
+          PIN_BOARD_ID: ${{ secrets.PIN_BOARD_ID }}
           YT_TOKEN: ${{ secrets.YT_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}

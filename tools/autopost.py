@@ -11,8 +11,9 @@ from pathlib import Path
 BUDGET = 100 * 60                 # stay well inside the job's 120-minute timeout
 START = time.time()
 POSTERS = [("queue", "tools/ig_cloud_post.py", "IG_TOKEN"), ("thqueue", "tools/threads_cloud_post.py", "THREADS_TOKEN"),
-           ("bsqueue", "tools/bluesky_cloud_post.py", "BSKY_APP_PASSWORD")]
-SAVE = ["queue", "posted", "thqueue", "thposted", "bsqueue", "bsposted", "ytqueue", "ytposted"]
+           ("bsqueue", "tools/bluesky_cloud_post.py", "BSKY_APP_PASSWORD"),
+           ("pinqueue", "tools/pin_cloud_post.py", "PIN_TOKEN")]
+SAVE = ["queue", "posted", "thqueue", "thposted", "bsqueue", "bsposted", "pinqueue", "pinposted", "ytqueue", "ytposted"]
 
 
 def sh(*a, check=False):

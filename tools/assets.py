@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 def still_needed(asset):
-    for d in ("queue", "ytqueue", "thqueue", "bsqueue"):
+    for d in ("queue", "ytqueue", "thqueue", "bsqueue", "pinqueue"):
         for f in Path(d).glob("*.json"):
             if json.loads(f.read_text(encoding="utf-8")).get("asset") == asset:
                 return True
