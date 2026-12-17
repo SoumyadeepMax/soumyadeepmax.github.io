@@ -1,0 +1,63 @@
+"""Publish queued Instagram Reels whose time has come (runs in GitHub Actions; stdlib only).
+queue/<project>.json: {"project","due" (ISO with offset),"video_url","asset","caption","share_to_feed"}
+On success: writes posted/<project>.json {status: posted, id, permalink, posted}, deletes the queue file and the release asset.
+On failure: keeps the queue file and retries next run; after 3 failures writes posted/<project>.json {status: failed, error}.
+The token is read from the IG_TOKEN secret and never printed."""
+import json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+API = "https://graph.facebook.com/v23.0"
+TOKEN, USER = os.environ["IG_TOKEN"], os.environ["IG_USER_ID"]
+
+
+def call(method, url, params):
+    url += "?" + urllib.parse.urlencode({**params, "access_token": TOKEN})
+    req = urllib.request.Request(url, data=b"" if method == "POST" else None, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code}: {re.sub(r'EAA[A-Za-z0-9]+', '***', e.read().decode('utf-8', 'replace'))[:400]}")
+
+
+def post(q):
+    c = call("POST", f"{API}/{USER}/media", {"media_type": "REELS", "video_url": q["video_url"], "caption": q["caption"],
+                                            "share_to_feed": "true" if q.get("share_to_feed") else "false"})
+    for _ in range(100):
+        st = call("GET", f"{API}/{c['id']}", {"fields": "status_code,status"})
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"processing failed: {st.get('status')}")
+        time.sleep(10)
+    else:
+        raise RuntimeError("processing timed out")
+    pub = call("POST", f"{API}/{USER}/media_publish", {"creation_id": c["id"]})
+    return pub["id"], call("GET", f"{API}/{pub['id']}", {"fields": "permalink"}).get("permalink")
+
+
+now = datetime.now(timezone.utc)
+Path("posted").mkdir(exist_ok=True)
+for f in sorted(Path("queue").glob("*.json")):
+    q = json.loads(f.read_text(encoding="utf-8"))
+    if datetime.fromisoformat(q["due"]) > now:
+        continue
+    print(f"Posting {q['project']} (due {q['due']})", flush=True)
+    try:
+        mid, link = post(q)
+    except Exception as e:
+        q["failures"] = q.get("failures", 0) + 1
+        q["last_error"] = str(e)
+        print(f"  failed ({q['failures']}): {e}", flush=True)
+        if q["failures"] >= 3:
+            Path("posted", f.name).write_text(json.dumps({"status": "failed", "error": str(e), "due": q["due"]}, indent=2))
+            f.unlink()
+        else:
+            f.write_text(json.dumps(q, indent=2, ensure_ascii=False), encoding="utf-8")
+        continue
+    Path("posted", f.name).write_text(json.dumps({"status": "posted", "id": mid, "permalink": link, "due": q["due"],
+                                                  "posted": datetime.now(timezone.utc).isoformat()}, indent=2))
+    f.unlink()
+    subprocess.run(["gh", "release", "delete-asset", "reels-queue", q["asset"], "--repo", os.environ["REPO"], "-y"])
+    print(f"  posted: {link}", flush=True)
