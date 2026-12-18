@@ -46,7 +46,12 @@ for q, f in items:
             msg = e.content.decode(errors="ignore")
             if "quotaExceeded" in msg or "uploadLimitExceeded" in msg:
                 print("Daily YouTube quota reached; the rest wait for the next run.", flush=True); break
-            print(f"  failed: HTTP {e.resp.status}", flush=True); continue
+            import re as _re
+            why = "; ".join(sorted(set(_re.findall(r'"reason":\s*"([^"]+)"', msg)))) or msg[:200].replace("\n", " ")
+            print(f"  failed: HTTP {e.resp.status} ({why})", flush=True)
+            if e.resp.status in (403, 429):
+                print("YouTube is refusing uploads right now; the rest wait for a later run.", flush=True); break
+            continue
     url = f"https://youtube.com/shorts/{resp['id']}"
     Path("ytposted", f.name).write_text(json.dumps({"status": "uploaded", "id": resp["id"], "url": url, "title": q["title"],
         "publishAt": None if late else q["publish_at"], "privacy": status["privacyStatus"],
