@@ -15,6 +15,11 @@ from googleapiclient.http import MediaFileUpload
 sys.path.insert(0, str(Path(__file__).parent))
 from assets import release_asset
 
+BACKOFF = Path("ytposted", "_backoff.txt")   # after YouTube refuses, wait 3 h before trying again
+if BACKOFF.exists() and float(BACKOFF.read_text() or 0) > datetime.now(timezone.utc).timestamp():
+    print("YouTube refused uploads recently; next try after",
+          datetime.fromtimestamp(float(BACKOFF.read_text()), timezone.utc).isoformat(timespec="minutes"), flush=True)
+    sys.exit(0)
 creds = Credentials.from_authorized_user_info(json.loads(os.environ["YT_TOKEN"]))
 creds.refresh(Request())
 yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
@@ -45,12 +50,16 @@ for q, f in items:
         except HttpError as e:
             msg = e.content.decode(errors="ignore")
             if "quotaExceeded" in msg or "uploadLimitExceeded" in msg:
-                print("Daily YouTube quota reached; the rest wait for the next run.", flush=True); break
+                Path("ytposted").mkdir(exist_ok=True)
+                BACKOFF.write_text(str((datetime.now(timezone.utc) + timedelta(hours=3)).timestamp()))
+                print("Daily YouTube quota reached; trying again in 3 hours.", flush=True); break
             import re as _re
             why = "; ".join(sorted(set(_re.findall(r'"reason":\s*"([^"]+)"', msg)))) or msg[:200].replace("\n", " ")
             print(f"  failed: HTTP {e.resp.status} ({why})", flush=True)
             if e.resp.status in (403, 429):
-                print("YouTube is refusing uploads right now; the rest wait for a later run.", flush=True); break
+                Path("ytposted").mkdir(exist_ok=True)
+                BACKOFF.write_text(str((datetime.now(timezone.utc) + timedelta(hours=3)).timestamp()))
+                print("YouTube is refusing uploads right now; trying again in 3 hours.", flush=True); break
             continue
     url = f"https://youtube.com/shorts/{resp['id']}"
     Path("ytposted", f.name).write_text(json.dumps({"status": "uploaded", "id": resp["id"], "url": url, "title": q["title"],
