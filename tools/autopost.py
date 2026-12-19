@@ -12,8 +12,8 @@ BUDGET = 100 * 60                 # stay well inside the job's 120-minute timeou
 START = time.time()
 POSTERS = [("queue", "tools/ig_cloud_post.py", "IG_TOKEN"), ("thqueue", "tools/threads_cloud_post.py", "THREADS_TOKEN"),
            ("bsqueue", "tools/bluesky_cloud_post.py", "BSKY_APP_PASSWORD"),
-           ("pinqueue", "tools/pin_cloud_post.py", "PIN_TOKEN")]
-SAVE = ["queue", "posted", "thqueue", "thposted", "bsqueue", "bsposted", "pinqueue", "pinposted", "ytqueue", "ytposted"]
+           ("pinqueue", "tools/pin_cloud_post.py", "PIN_TOKEN"), ("dmqueue", "tools/dm_cloud_post.py", "DM_SECRET")]
+SAVE = ["queue", "posted", "thqueue", "thposted", "bsqueue", "bsposted", "pinqueue", "pinposted", "dmqueue", "dmposted", "ytqueue", "ytposted"]
 
 
 def sh(*a, check=False):

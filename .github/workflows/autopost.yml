@@ -32,6 +32,9 @@ jobs:
           PIN_TOKEN: ${{ secrets.PIN_TOKEN }}
           PIN_BOARD_ID: ${{ secrets.PIN_BOARD_ID }}
           YT_TOKEN: ${{ secrets.YT_TOKEN }}
+          DM_KEY: ${{ secrets.DM_KEY }}
+          DM_SECRET: ${{ secrets.DM_SECRET }}
+          DM_PROFILE: ${{ secrets.DM_PROFILE }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
         run: |
