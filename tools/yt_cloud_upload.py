@@ -51,8 +51,14 @@ for q, f in items:
             msg = e.content.decode(errors="ignore")
             if "quotaExceeded" in msg or "uploadLimitExceeded" in msg:
                 Path("ytposted").mkdir(exist_ok=True)
+                if "quotaExceeded" in msg:   # API quota resets at midnight US Pacific (08:00 UTC; 07:00 in US summer)
+                    from zoneinfo import ZoneInfo
+                    la = datetime.now(ZoneInfo("America/Los_Angeles"))
+                    nxt = (la + timedelta(days=1)).replace(hour=0, minute=5, second=0, microsecond=0)
+                    BACKOFF.write_text(str(nxt.timestamp()))
+                    print(f"Daily YouTube API quota used up (quotaExceeded); next try after it resets at {nxt.astimezone(timezone.utc).isoformat(timespec='minutes')}.", flush=True); break
                 BACKOFF.write_text(str((datetime.now(timezone.utc) + timedelta(hours=3)).timestamp()))
-                print("Daily YouTube quota reached; trying again in 3 hours.", flush=True); break
+                print("YouTube channel upload limit reached (uploadLimitExceeded); trying again in 3 hours.", flush=True); break
             import re as _re
             why = "; ".join(sorted(set(_re.findall(r'"reason":\s*"([^"]+)"', msg)))) or msg[:200].replace("\n", " ")
             print(f"  failed: HTTP {e.resp.status} ({why})", flush=True)
