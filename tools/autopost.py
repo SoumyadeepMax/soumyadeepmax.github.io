@@ -13,7 +13,7 @@ START = time.time()
 POSTERS = [("queue", "tools/ig_cloud_post.py", "IG_TOKEN"), ("thqueue", "tools/threads_cloud_post.py", "THREADS_TOKEN"),
            ("bsqueue", "tools/bluesky_cloud_post.py", "BSKY_APP_PASSWORD"),
            ("pinqueue", "tools/pin_cloud_post.py", "PIN_TOKEN"), ("dmqueue", "tools/dm_cloud_post.py", "DM_SECRET")]
-SAVE = ["queue", "posted", "thqueue", "thposted", "bsqueue", "bsposted", "pinqueue", "pinposted", "dmqueue", "dmposted", "ytqueue", "ytposted"]
+SAVE = ["queue", "posted", "thqueue", "thposted", "bsqueue", "bsposted", "pinqueue", "pinposted", "dmqueue", "dmposted", "fbqueue", "fbposted", "ytqueue", "ytposted"]
 
 
 def sh(*a, check=False):
@@ -46,12 +46,17 @@ def due_times():
 
 
 last_yt = 0
+last_fb = 0
 while True:
     sync_in()
     if any(Path("ytqueue").glob("*.json")) and time.time() - last_yt > 45 * 60 and os.environ.get("YT_TOKEN"):
         print("== YouTube uploads", flush=True)
         sh(sys.executable, "tools/yt_cloud_upload.py"); last_yt = time.time()
         save("Upload queued YouTube Shorts")
+    if any(Path("fbqueue").glob("*.json")) and time.time() - last_fb > 60 * 60 and os.environ.get("FB_PAGE_TOKEN"):
+        print("== Facebook scheduling", flush=True)
+        sh(sys.executable, "tools/fb_cloud_post.py"); last_fb = time.time()
+        save("Schedule queued Facebook reels")
     now = time.time()
     if any(t <= now for t in due_times()):
         for d, script, secret in POSTERS:

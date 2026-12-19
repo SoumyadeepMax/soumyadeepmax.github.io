@@ -32,6 +32,8 @@ jobs:
           PIN_TOKEN: ${{ secrets.PIN_TOKEN }}
           PIN_BOARD_ID: ${{ secrets.PIN_BOARD_ID }}
           YT_TOKEN: ${{ secrets.YT_TOKEN }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           DM_KEY: ${{ secrets.DM_KEY }}
           DM_SECRET: ${{ secrets.DM_SECRET }}
           DM_PROFILE: ${{ secrets.DM_PROFILE }}
