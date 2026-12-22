@@ -1,5 +1,0 @@
-{
-  "status": "failed",
-  "error": "Dailymotion HTTP 403 on https://api.dailymotion.com/v2/profiles/x2q46e5/videos: {\"error\":{\"code\":\"UPSTREAM_ACCESS_DENIED\",\"message\":\"Access to the resource was denied by an upstream service.\",\"correlation_id\":\"gBTA1R/DNHmBNKX6Sa05gAQCLY9G\",\"details\":{\"object_id\":\"x2q46e5\",\"reason\":\"access_forbidden\",\"object_type\":\"Profile\",\"param\":\"profile_id\"},\"documentation_url\":\"https://developers.dailymotion.com/reference/api-errors\"}}",
-  "due": "2026-12-20T06:00:00+05:30"
-}
