@@ -1,0 +1,30 @@
+name: Autopost timer
+# Starts the Autopost job about once an hour, so posts go out on time with every PC off.
+# GitHub's own schedule often runs hours late. Here each run waits on the "autopost-timer" environment
+# (its wait timer uses no runner), starts Autopost, then starts the next run of this file.
+# The schedule below only restarts the chain if it ever breaks. To stop it: disable this workflow.
+on:
+  schedule:
+    - cron: "23,53 * * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+concurrency:
+  group: autopost-timer
+  cancel-in-progress: false
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: autopost-timer
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Start Autopost
+        run: |
+          for i in 1 2 3; do gh workflow run autopost.yml --repo "$REPO" && exit 0; sleep 10; done; exit 1
+      - name: Start the next timer run
+        if: always()
+        run: |
+          for i in 1 2 3; do gh workflow run heartbeat.yml --repo "$REPO" && exit 0; sleep 10; done; exit 1
