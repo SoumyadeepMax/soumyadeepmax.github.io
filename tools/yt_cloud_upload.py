@@ -34,7 +34,7 @@ for q, f in items:
     if not late:
         status["publishAt"] = when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     body = {"snippet": {"title": q["title"], "description": q["description"], "tags": q.get("tags", []),
-                        "categoryId": "23", "defaultLanguage": "en", "defaultAudioLanguage": "en"}, "status": status}
+                        "categoryId": q.get("category", "23"), "defaultLanguage": "en", "defaultAudioLanguage": q.get("audio", "en")}, "status": status}
     with tempfile.TemporaryDirectory() as td:
         r = subprocess.run(["gh", "release", "download", "reels-queue", "-p", q["asset"], "-D", td, "--repo", os.environ["REPO"]])
         if r.returncode:
@@ -68,6 +68,11 @@ for q, f in items:
                 print("YouTube is refusing uploads right now; trying again in 3 hours.", flush=True); break
             continue
     url = f"https://youtube.com/shorts/{resp['id']}"
+    if q.get("thumb"):   # optional picture, a path in this repo; a failure never stops the queue
+        try:
+            yt.thumbnails().set(videoId=resp["id"], media_body=MediaFileUpload(q["thumb"], mimetype="image/jpeg")).execute()
+        except Exception as e:
+            print(f"  thumbnail not set: {type(e).__name__}", flush=True)
     Path("ytposted", f.name).write_text(json.dumps({"status": "uploaded", "id": resp["id"], "url": url, "title": q["title"],
         "publishAt": None if late else q["publish_at"], "privacy": status["privacyStatus"],
         "uploaded": datetime.now(timezone.utc).isoformat(timespec="seconds")}, indent=2))
