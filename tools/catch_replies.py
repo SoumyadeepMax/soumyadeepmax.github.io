@@ -10,12 +10,13 @@ RUDE = re.compile(r"https?://|www\.|t\.me|telegram|whatsapp|\b(mc|bc|bkl|chutiya
 # problems of people who already have the app come first: the owner's own answers, without the link. None = leave it to the owner
 HELP = "https://discord.com/invite/hyNdfSJdfD"   # CatchThat's Discord, from the owner 1 Jan 2027
 FIX = [
+ (r"\b(download|install)\b.*\b(not|nahi|nhi|isn'?t|can'?t|problem|issue|error)\b|\b(not|nahi|nhi|can'?t)\b.*\b(download|install)\b|send to (my )?pc", "Download button sirf Windows PC par chalta hai. Phone par 'Send to my PC' dabao, link apne PC par bhejo aur wahan se download karo."),
  (r"\b(proof|screenshot|payment proof)\b|प्रूफ", None),
  (r"\bearn\b.*\b(unavailable|not (available|working)|nahi|nhi|error|disabled?)\b", "Discord se sign in karo, account kam se kam 7 din purana hona chahiye. Naya account hai to purana Discord account use karo ya 7 din wait karo. Agar kisi aur tareeke se sign in kiya tha, to app uninstall karke dobara Discord se sign in karo."),
- (r"\b(reject\w*|ban(ned)?|afk|bot(ting)?|not accepted)\b", f"Genuine gameplay hona chahiye, AFK ya bot se session accept nahi hota. Phir bhi problem ho to CatchThat ke Discord par poochho: {HELP}"),
+ (r"\b(reject\w*|ban(ned)?|afk|bot(ting)?|not accepted)\b", f"Genuine gameplay hona chahiye, AFK ya bot se session accept nahi hota. Phir bhi problem ho to app ke Discord par poochho: {HELP}"),
  (r"\b(recording|session|detect\w*)\b.*\b(not|nahi|nhi|isn'?t|no|fix|problem|issue|error)\b|\b(not|nahi|nhi|isn'?t)\b.*\b(recording|detect\w*)\b", "Game official hona chahiye, Steam ya Epic se. Pirated game detect nahi hota. Automatic recording on rakho, aur game band karne ke baad upload hone tak thoda wait karo."),
- (r"\b(money|paisa|paise|payment|balance)\b.*\b(not|nahi|nhi|isn'?t|didn'?t|pending|show)\b", f"Submit ke baad session check hota hai, lagbhag 24 ghante lag sakte hain. Uske baad bhi na dikhe to CatchThat ke Discord par poochho: {HELP}"),
- (r"\b(error|problem|issue|bug|crash\w*|not working)\b", f"Iske liye CatchThat ke Discord par poochho, wahan help mil jayegi: {HELP}"),
+ (r"\b(money|paisa|paise|payment|balance)\b.*\b(not|nahi|nhi|isn'?t|didn'?t|pending|show)\b", f"Submit ke baad session check hota hai, lagbhag 24 ghante lag sakte hain. Uske baad bhi na dikhe to app ke Discord par poochho: {HELP}"),
+ (r"\b(error|problem|issue|bug|crash\w*|not working)\b", f"Iske liye app ke Discord par poochho, wahan help mil jayegi: {HELP}"),
 ]
 # first match wins; every answer is a fact from CatchThat's own site or the owner
 R = [
@@ -23,12 +24,12 @@ R = [
  (r"\b(steam|epic|xbox|game ?pass|pirated|crack\w*)\b", ["Game official hona chahiye, Steam ya Epic wala chalta hai. Pirated game detect nahi hota."]),
  (r"\b(re-?install|already (installed|downloaded|have))\b", ["Referral tabhi count hota hai jab app referral link se install ho."]),
  (r"\b(scam\w*|fraud|fake|real|legit|genuine|asli|nakli|trust\w*|bharosa|safe|sach|jhooth?|paisa milta|paise milte)\b|फ्रॉड|असली|नकली|फेक", ["Mujhe ye app legit lagta hai. Bas kamai ki guarantee nahi hai, har session check hota hai, aur recordings research/AI ke liye share ho sakti hain, isliye privacy policy padh lena."]),
- (r"\b(mobile|phone|android|ios|iphone|mac|laptop|controller|ps[45]|xbox)\b|मोबाइल|फोन", ["Abhi sirf Windows 10/11 PC ya laptop par chalta hai, keyboard aur mouse ke saath."]),
+ (r"\b(mobile|phone|android|ios|iphone|mac|laptop|controller|ps[45]|xbox)\b|मोबाइल|फोन", ["Abhi sirf Windows 10/11 PC ya laptop par chalta hai, keyboard aur mouse ke saath. Phone se link khola ho to 'Send to my PC' dabao aur link apne PC par bhejo."]),
  (r"\b(upi|bank|withdraw\w*|cash ?out|payout|payment|whop|paytm|gpay)\b|यूपीआई|बैंक|पेमेंट", ["Submit aur check ke baad, lagbhag 24 ghante mein. Cash out $10 poore hone par Whop mein hota hai. Whop mein KYC karke apna bank add karo. Direct UPI abhi nahi hai."]),
  (r"\b(discord|sign ?in|login|log in)\b|डिस्कॉर्ड|लॉगिन", ["Hamesha Discord se hi sign in karo. Account kam se kam 7 din purana hona chahiye, warna Earn nahi chalega. Naya hai to purana account use karo ya 7 din wait karo."]),
  (r"\b(which|konsa|kaunsa|konse|kaunse|kon ?si|kaunsi)\b.*\bgames?\b|\b(rate|rates|per hour|kitna|kitne|how much)\b|कितना|कितने|कौन ?सा", ["Rate game ke hisaab se $0.30 se $3 per accepted hour hai. $3 wale games mein quest ya mission zaroori hai."]),
- (r"\b(link|download|install|website|app ?name|app ka naam|referral|invite|code)\b|लिंक|डाउनलोड", ["Ye raha download link, Discord se hi sign in karna."]),
- (r"\b(how (to|do|can|does)|kaise|kese|start|join|setup|help|batao|bata do)\b|कैसे|बताओ", ["Link se app download karo, Discord se sign in karo, Earn on karo, game khelo aur recording submit karo."]),
+ (r"\b(link|download|install|website|app ?name|app ka naam|referral|invite|code)\b|लिंक|डाउनलोड", ["Ye raha link. Download button sirf PC par chalta hai, phone par 'Send to my PC' dabao. Discord se hi sign in karna."]),
+ (r"\b(how (to|do|can|does)|kaise|kese|start|join|setup|help|batao|bata do)\b|कैसे|बताओ", ["PC par link kholke app download karo (phone par 'Send to my PC' dabao), Discord se sign in karo, Earn on karo, game khelo aur recording submit karo."]),
 ]
 HELLO = ["Shukriya poochne ke liye!", "Achha sawaal!", "Thanks for asking!"]
 END = ["Mera referral link: {l}", "Link (mera referral hai): {l}", "Yahan se join kar sakte ho, mera referral link hai: {l}"]

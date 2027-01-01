@@ -23,7 +23,7 @@ except HttpError as e:
     if "quota" in str(e).lower(): sys.exit(print("daily allowance used up, a later run continues"))
     raise
 have = {x["snippet"]["title"] for x in up}
-left = [v for v in Q["videos"] if v["title"] not in have]
+left = [v for v in Q["videos"] if v["title"] not in have and v.get("was") not in have]   # "was": the title before 1 Jan 22:30; those are replaced by catch_swap.py
 print(len(Q["videos"]) - len(left), "already there,", len(left), "to upload", flush=True)
 for v in left:
     subprocess.run(["gh", "release", "download", "reels-queue", "-p", v["asset"], "--clobber"], check=True)

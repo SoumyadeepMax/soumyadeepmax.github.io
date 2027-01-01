@@ -1,0 +1,27 @@
+name: CatchThat speech check
+# Writes down what the CatchThat videos say, so a leftover app name or a broken cut is noticed. Started by hand.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  hear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - run: pip install -q faster-whisper
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release download reels-queue -p 'catchthat-*.mp4'
+          python3 - <<'P'
+          import glob
+          from faster_whisper import WhisperModel
+          m = WhisperModel("medium", device="cpu", compute_type="int8", cpu_threads=4)
+          for f in sorted(glob.glob("catchthat-*.mp4"))[${{ matrix.part }}::8]:
+              print("##", f, " | ".join(x.text.strip() for x in m.transcribe(f, language="hi", beam_size=1, condition_on_previous_text=False)[0]), flush=True)
+          P

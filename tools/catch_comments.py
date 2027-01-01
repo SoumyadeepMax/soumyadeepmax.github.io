@@ -10,6 +10,7 @@ from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
+from catch_text import comment
 
 CODE = "catchthat.live/i/C0oOeC29"
 GO, WAIT = "--go" in sys.argv, 100
@@ -43,7 +44,7 @@ def videos(who):
         for f in Path("ytposted").glob("catchthat-*.json"):
             V.setdefault(json.loads(f.read_text(encoding="utf-8"))["id"], f.stem.removeprefix("catchthat-"))
     if who == "fourth":   # uploaded online a few at a time: find them by title among the channel's own uploads
-        T = {v["title"]: v["k"] for v in json.loads(Path("fourthqueue.json").read_text(encoding="utf-8"))["videos"]}
+        T = {n: v["k"] for v in json.loads(Path("fourthqueue.json").read_text(encoding="utf-8"))["videos"] for n in (v["title"], v.get("was")) if n}
         for x in YT[who].playlistItems().list(part="snippet", playlistId="UU" + CFG[who]["channel"][2:], maxResults=50).execute()["items"]:
             if x["snippet"]["title"] in T: V.setdefault(x["snippet"]["resourceId"]["videoId"], T[x["snippet"]["title"]])
     W = {x["title"]: x["k"] for x in json.loads(Path("catchswap.json").read_text(encoding="utf-8")) if x["who"] == who} if Path("catchswap.json").exists() else {}
@@ -65,10 +66,7 @@ def sweep(who):
             if any(s.get("authorChannelId", {}).get("value") == me and CODE in s["textDisplay"] for s in S):
                 print(" ", who, v, V[v], "already has it", flush=True)
             else:
-                # links are not clickable on Shorts, so point to the channel profile
-                tip = 'Link tap nahi ho raha? Channel profile kholo, link wahan hai. ' if 'short' in V[v] else ''
-                text = f"🎮 CatchThat download: https://{CODE}\n{tip}Discord se sign in karo (account 7 din purana ho). Mera referral link hai, aap join karke 10 accepted minutes khelte ho to mujhe $4 milte hain. {CFG['ask'].get(V[v], CFG['ask']['default'])} 👇"
-                if 'short' in V[v]: text = '👉 LINK MERE PROFILE PAR HAI! Channel ke naam par tap karo, CatchThat link wahin milega.\nYa type karo: https://catchthat.live/i/C0oOeC29\nDiscord se sign in karo (account 7 din purana ho). Mera referral link hai, aap join karke 10 accepted minutes khelte ho to mujhe $4 milte hain. ' + f"{CFG['ask'].get(V[v], CFG['ask']['default'])} 👇"
+                text = comment('short' in V[v], CFG['ask'].get(V[v], '' if 'short' in V[v] else CFG['ask']['default']))   # links are not clickable on Shorts, so those point to the profile
                 if GO: yt.commentThreads().insert(part="snippet", body={"snippet": {"videoId": v, "topLevelComment": {"snippet": {"textOriginal": text}}}}).execute()
                 print(" ", who, v, V[v], "commented" if GO else "would comment", f"{now():%H:%M:%S} UTC", flush=True)
             done[who].add(v); new += 1
