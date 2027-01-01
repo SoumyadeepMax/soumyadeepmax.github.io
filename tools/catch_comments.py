@@ -57,7 +57,7 @@ def sweep(who):
                 print(" ", who, v, V[v], "already has it", flush=True)
             else:
                 # links are not clickable on Shorts, so point to the channel profile
-                tip = 'Link tap nahi ho raha? Channel profile kholo, link wahan hai. ' if 'short' in V[v] and who != 'fourth' else ''  # fourth has no profile link yet
+                tip = 'Link tap nahi ho raha? Channel profile kholo, link wahan hai. ' if 'short' in V[v] else ''
                 text = f"🎮 CatchThat download: https://{CODE}\n{tip}Discord se sign in karo (account 7 din purana ho). Mera referral link hai, aap join karke 10 accepted minutes khelte ho to mujhe $4 milte hain. {CFG['ask'].get(V[v], CFG['ask']['default'])} 👇"
                 if GO: yt.commentThreads().insert(part="snippet", body={"snippet": {"videoId": v, "topLevelComment": {"snippet": {"textOriginal": text}}}}).execute()
                 print(" ", who, v, V[v], "commented" if GO else "would comment", f"{now():%H:%M:%S} UTC", flush=True)
