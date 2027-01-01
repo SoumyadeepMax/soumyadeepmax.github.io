@@ -9,7 +9,7 @@ WHO = {"plotpop": "UCboSDCOTc9hdqTETN9szHfw", "noodleton": "UCjeSQ0pP_QOBea1WO9Z
 RUDE = re.compile(r"https?://|www\.|t\.me|telegram|whatsapp|\b(mc|bc|bkl|chutiya|madarchod|bhenchod|fuck|bitch)\b", re.I)
 # first match wins; every answer is a fact from CatchThat's own site or the owner
 R = [
- (r"\b(scam|fraud|fake|real|legit|asli|nakli|trust|safe)\b|फ्रॉड|असली|नकली|फेक", ["Kamai ki guarantee nahi hai, har session check hota hai aur recordings research/AI ke liye share ho sakti hain. Privacy policy padhkar khud decide karo."]),
+ (r"\b(scam\w*|fraud|fake|real|legit|genuine|asli|nakli|trust\w*|bharosa|safe|sach|jhooth?|proof|paisa milta|paise milte)\b|फ्रॉड|असली|नकली|फेक", ["Mujhe ye app legit lagta hai. Bas kamai ki guarantee nahi hai, har session check hota hai, aur recordings research/AI ke liye share ho sakti hain, isliye privacy policy padh lena."]),
  (r"\b(mobile|phone|android|ios|iphone|mac|laptop|controller|ps[45]|xbox)\b|मोबाइल|फोन", ["Abhi sirf Windows 10/11 PC ya laptop par chalta hai, keyboard aur mouse ke saath."]),
  (r"\b(upi|bank|withdraw\w*|cash ?out|payout|payment|whop|paytm|gpay)\b|यूपीआई|बैंक|पेमेंट", ["Cash out tabhi hota hai jab $10 poore ho jaye. Paisa Whop mein aata hai, lagbhag 24 ghante mein. Direct UPI abhi nahi hai."]),
  (r"\b(discord|sign ?in|login|log in)\b|डिस्कॉर्ड|लॉगिन", ["Hamesha Discord se hi sign in karo. Account kam se kam 7 din purana hona chahiye, warna Earn nahi chalega."]),
