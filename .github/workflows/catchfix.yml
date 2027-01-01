@@ -1,0 +1,22 @@
+name: CatchThat leftover edits
+# 2 and 3 January 2027 only: finish the title and thumbnail changes after the daily allowance refills (13:30 in India).
+on:
+  schedule:
+    - cron: "12,42 8-11 2 1 *"
+    - cron: "12 9 3 1 *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: catchfix
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q google-api-python-client google-auth pillow
+      - env:
+          YT_COMMENT_GAMERRUSH: ${{ secrets.YT_COMMENT_GAMERRUSH }}
+          YT_COMMENT_FOURTH: ${{ secrets.YT_COMMENT_FOURTH }}
+        run: python3 tools/catch_fix.py --go

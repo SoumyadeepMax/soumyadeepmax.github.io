@@ -26,9 +26,12 @@ def next_slot(t):
 YT = {}
 for who, env in (("plotpop", "YT_COMMENT_PLOTPOP"), ("noodleton", "YT_COMMENT_NOODLETON"), ("gamerrush", "YT_COMMENT_GAMERRUSH"), ("fourth", "YT_COMMENT_FOURTH")):
     if not os.environ.get(env): print(who, "no sign-in"); continue
-    c = Credentials.from_authorized_user_info(json.loads(os.environ[env])); c.refresh(Request())
-    YT[who] = build("youtube", "v3", credentials=c, cache_discovery=False)
-    assert YT[who].channels().list(part="id", mine=True).execute()["items"][0]["id"] == CFG[who]["channel"], "wrong channel"
+    try:
+        c = Credentials.from_authorized_user_info(json.loads(os.environ[env])); c.refresh(Request())
+        y = build("youtube", "v3", credentials=c, cache_discovery=False)
+        assert y.channels().list(part="id", mine=True).execute()["items"][0]["id"] == CFG[who]["channel"], "wrong channel"
+        YT[who] = y
+    except Exception as e: print(who, "skipped this run:", type(e).__name__, str(e)[-160:], flush=True)   # one channel's trouble must not stop the others
 
 done = {w: set() for w in YT}   # videos known to have the comment
 
