@@ -61,5 +61,8 @@ for f in sorted(Path("queue").glob("*.json")):
     Path("posted", f.name).write_text(json.dumps({"status": "posted", "id": mid, "permalink": link, "due": q["due"],
                                                   "posted": datetime.now(timezone.utc).isoformat()}, indent=2))
     f.unlink()
+    if q.get("comment"):   # first comment (CatchThat Shorts: where the link is); a failure never affects the post
+        try: call("POST", f"{API}/{mid}/comments", {"message": q["comment"]}); print("  comment added", flush=True)
+        except Exception as e: print("  comment failed:", e, flush=True)
     release_asset(q["asset"])  # kept if the YouTube queue still needs the same file
     print(f"  posted: {link}", flush=True)

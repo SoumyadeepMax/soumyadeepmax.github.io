@@ -44,6 +44,10 @@ def videos(who):
         T = {v["title"]: v["k"] for v in json.loads(Path("fourthqueue.json").read_text(encoding="utf-8"))["videos"]}
         for x in YT[who].playlistItems().list(part="snippet", playlistId="UU" + CFG[who]["channel"][2:], maxResults=50).execute()["items"]:
             if x["snippet"]["title"] in T: V.setdefault(x["snippet"]["resourceId"]["videoId"], T[x["snippet"]["title"]])
+    W = {x["title"]: x["k"] for x in json.loads(Path("catchswap.json").read_text(encoding="utf-8")) if x["who"] == who} if Path("catchswap.json").exists() else {}
+    if W:   # Shorts replaced on 2 Jan: the new videos carry the same titles
+        for x in YT[who].playlistItems().list(part="snippet", playlistId="UU" + CFG[who]["channel"][2:], maxResults=50).execute()["items"]:
+            if x["snippet"]["title"] in W: V.setdefault(x["snippet"]["resourceId"]["videoId"], W[x["snippet"]["title"]])
     return V
 
 def sweep(who):
