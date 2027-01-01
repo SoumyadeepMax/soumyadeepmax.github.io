@@ -3,7 +3,8 @@ name: CatchThat leftover edits
 on:
   schedule:
     - cron: "12,42 8-11 2 1 *"
-    - cron: "12 9 3 1 *"
+    - cron: "12 12,13 2 1 *"
+    - cron: "12 9-12 3 1 *"
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,6 +25,7 @@ jobs:
         env:
           YT_COMMENT_NOODLETON: ${{ secrets.YT_COMMENT_NOODLETON }}
           YT_COMMENT_GAMERRUSH: ${{ secrets.YT_COMMENT_GAMERRUSH }}
+          YT_COMMENT_FOURTH: ${{ secrets.YT_COMMENT_FOURTH }}
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: python3 tools/catch_swap.py --go
