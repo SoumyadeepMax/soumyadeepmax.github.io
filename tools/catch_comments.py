@@ -37,6 +37,10 @@ def videos(who):
     if who == "plotpop":
         for f in Path("ytposted").glob("catchthat-*.json"):
             V.setdefault(json.loads(f.read_text(encoding="utf-8"))["id"], f.stem.removeprefix("catchthat-"))
+    if who == "fourth":   # uploaded online a few at a time: find them by title among the channel's own uploads
+        T = {v["title"]: v["k"] for v in json.loads(Path("fourthqueue.json").read_text(encoding="utf-8"))["videos"]}
+        for x in YT[who].playlistItems().list(part="snippet", playlistId="UU" + CFG[who]["channel"][2:], maxResults=50).execute()["items"]:
+            if x["snippet"]["title"] in T: V.setdefault(x["snippet"]["resourceId"]["videoId"], T[x["snippet"]["title"]])
     return V
 
 def sweep(who):

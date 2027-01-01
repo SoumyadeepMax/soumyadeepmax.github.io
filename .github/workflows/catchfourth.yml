@@ -1,0 +1,22 @@
+name: CatchThat fourth channel
+# Uploads the remaining CatchThat videos to the fourth channel as its daily limit allows. Started about hourly by the Autopost timer.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: catchfourth
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q google-api-python-client google-auth
+      - env:
+          YT_COMMENT_FOURTH: ${{ secrets.YT_COMMENT_FOURTH }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/upload_fourth.py --go

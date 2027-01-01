@@ -8,6 +8,9 @@ def still_needed(asset):
         for f in Path(d).glob("*.json"):
             if json.loads(f.read_text(encoding="utf-8")).get("asset") == asset:
                 return True
+    f = Path("fourthqueue.json")   # CatchThat videos the fourth channel still needs, kept until that file is deleted
+    if f.exists() and any(v["asset"] == asset for v in json.loads(f.read_text(encoding="utf-8"))["videos"]):
+        return True
     return False
 
 

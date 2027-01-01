@@ -28,6 +28,10 @@ jobs:
         if: always()
         continue-on-error: true
         run: gh workflow run catchcomments.yml --repo "$REPO"
+      - name: Start the fourth channel uploads
+        if: always()
+        continue-on-error: true
+        run: gh workflow run catchfourth.yml --repo "$REPO"
       - name: Start the next timer run
         if: always()
         run: |
