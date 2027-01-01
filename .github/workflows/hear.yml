@@ -12,7 +12,7 @@ jobs:
       matrix:
         part: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
-      - run: pip install -q faster-whisper
+      - run: pip install -q faster-whisper "av<15"
       - env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
