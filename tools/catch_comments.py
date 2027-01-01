@@ -59,6 +59,7 @@ def sweep(who):
                 # links are not clickable on Shorts, so point to the channel profile
                 tip = 'Link tap nahi ho raha? Channel profile kholo, link wahan hai. ' if 'short' in V[v] else ''
                 text = f"🎮 CatchThat download: https://{CODE}\n{tip}Discord se sign in karo (account 7 din purana ho). Mera referral link hai, aap join karke 10 accepted minutes khelte ho to mujhe $4 milte hain. {CFG['ask'].get(V[v], CFG['ask']['default'])} 👇"
+                if 'short' in V[v]: text = '👉 LINK MERE PROFILE PAR HAI! Channel ke naam par tap karo, CatchThat link wahin milega.\nYa type karo: https://catchthat.live/i/C0oOeC29\nDiscord se sign in karo (account 7 din purana ho). Mera referral link hai, aap join karke 10 accepted minutes khelte ho to mujhe $4 milte hain. ' + f"{CFG['ask'].get(V[v], CFG['ask']['default'])} 👇"
                 if GO: yt.commentThreads().insert(part="snippet", body={"snippet": {"videoId": v, "topLevelComment": {"snippet": {"textOriginal": text}}}}).execute()
                 print(" ", who, v, V[v], "commented" if GO else "would comment", f"{now():%H:%M:%S} UTC", flush=True)
             done[who].add(v); new += 1
