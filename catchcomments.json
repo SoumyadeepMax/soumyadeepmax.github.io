@@ -1,11 +1,11 @@
 {
  "ask": {
   "default": "Koi sawaal ho to neeche poochho",
-  "setup": "Link: description + pinned comment",
+  "setup": "Setup mein kahan atke ho?",
   "rates": "Aap kaunsa game khelte ho?",
   "mistakes": "Aapse kaunsi galti hui?",
   "payout": "Kya aap 10 hours khel loge?",
-  "short-discord": "Referral link: pinned comment",
+  "short-discord": "Aapka Discord account kitna purana hai?",
   "short-rates": "Aap kaunsa game kheloge?",
   "settings": "Aapka graphics card kaunsa hai?",
   "quests": "Kaunsi quest se shuru karoge?",
@@ -17,12 +17,12 @@
   "honest": "Try karna chahiye ya nahi?",
   "privacy": "Aap data share karoge?",
   "storage": "Kitne GB khaali hain?",
-  "short-upi": "UPI chahiye? Comment karo",
+  "short-upi": "UPI chahiye?",
   "short-manual": "Aapne ye galti ki?",
   "best3": "Aapke paas kaunsa game hai?",
   "weekplan": "Aap hafte mein kitna khelte ho?",
   "referral": "Kitne dost PC par khelte hain?",
-  "faq": "Aapka sawaal? Comment karo",
+  "faq": "Aapka koi aur sawaal?",
   "short-mobile": "PC ya laptop?",
   "short-goal": "Aap kar paoge?"
  },
