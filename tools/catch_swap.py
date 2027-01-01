@@ -28,12 +28,15 @@ for who in ("noodleton", "gamerrush", "fourth"):
                 if at is None and fresh: print(" ", j["k"], "public, next run"); continue
                 if at and datetime.fromisoformat(at.replace("Z", "+00:00")) < datetime.now(timezone.utc) + timedelta(minutes=30): print(" ", j["k"], "too close to its release, left alone"); continue
                 if not GO: print("  would swap", j["k"], at or "public"); fresh += at is None; continue
+                # uploads can work while edits are out of allowance: change nothing on the old one first, so a failure stops before a duplicate goes up
+                yt.videos().update(part="status", body={"id": j["old"], "status": {**({"privacyStatus": "private", "publishAt": at} if at else {"privacyStatus": "public"}), "selfDeclaredMadeForKids": False}}).execute()
                 subprocess.run(["gh", "release", "download", "reels-queue", "-p", j["asset"], "--clobber"], check=True)
                 b = {"snippet": {**{a: s[a] for a in ("description", "categoryId", "tags", "defaultLanguage", "defaultAudioLanguage") if a in s}, "title": j["title"]},
                      "status": {**({"privacyStatus": "private", "publishAt": at} if at else {"privacyStatus": "public"}), "selfDeclaredMadeForKids": False}}
                 new = [yt.videos().insert(part="snippet,status", body=b, media_body=MediaFileUpload(j["asset"], mimetype="video/mp4", resumable=True)).execute()["id"]]; fresh += at is None
+            if GO:
                 try: yt.thumbnails().set(videoId=new[0], media_body=MediaFileUpload(f"thumbs/catchthat-{j['k']}.jpg")).execute()
                 except Exception as e: print("  no thumbnail", j["k"], str(e)[:120], flush=True)
-            if GO: yt.videos().update(part="status", body={"id": j["old"], "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}}).execute()
+                yt.videos().update(part="status", body={"id": j["old"], "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}}).execute()
             print("  swapped", j["k"], j["old"], "->", new[0], at or "public", flush=True)
     except Exception as e: print(who, "stopped:", re.findall(r"'reason': '(\w+)'", str(e))[:1] or str(e)[:160], flush=True)
