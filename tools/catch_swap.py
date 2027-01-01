@@ -24,11 +24,14 @@ for who in [w for w in ("plotpop", "noodleton", "gamerrush", "fourth") if os.env
             r = yt.playlistItems().list(part="snippet", playlistId="UU" + CH[who]["channel"][2:], maxResults=50, pageToken=page).execute(); up += r["items"]; page = r.get("nextPageToken")
             if not page: break
         old = {x["id"]: x for x in yt.videos().list(part="snippet,status", id=",".join(j["old"] for j in J)).execute()["items"]}
+        have = {u["snippet"]["title"] for u in up}
+        for j in J:   # stopped by hand in Studio: the new version takes the slot in "held"
+            s = old.get(j["old"], {}).get("status", {})
+            if j.get("held") and s.get("privacyStatus") == "private" and not s.get("publishAt") and not any(u["snippet"]["title"] == j["title"] and u["snippet"]["resourceId"]["videoId"] != j["old"] for u in up): s["publishAt"] = j["held"]
         st = lambda j: old.get(j["old"], {}).get("status", {})
         live = [j for j in J if st(j).get("privacyStatus") == "public"]
         todo = sorted((j for j in J if st(j).get("publishAt") and j not in live), key=lambda j: st(j)["publishAt"])
         short = [j for j in live if j["k"].startswith("short")]; long = [j for j in live if j not in short]
-        have = {u["snippet"]["title"] for u in up}
         if who == "fourth" and any(not q & have for q in Q4): todo, long = [], []   # this channel takes about 10 uploads a day: the videos it does not have yet come first
         used = sum(when(u["snippet"]["publishedAt"]) > day for u in up)
         print(who, len(short), "public Shorts,", len(todo), "scheduled,", len(long), "public long videos to swap;", used, "uploads today", flush=True)
