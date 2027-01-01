@@ -25,7 +25,7 @@ creds.refresh(Request())
 yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
 now = datetime.now(timezone.utc)
 Path("ytposted").mkdir(exist_ok=True)
-items = sorted(((json.loads(f.read_text(encoding="utf-8")), f) for f in Path("ytqueue").glob("*.json")),
+items = sorted(((json.loads(f.read_text(encoding="utf-8")), f) for f in Path("ytqueue").glob("catchthat-*.json" if Path("PAUSE_YOUTUBE").exists() else "*.json")),
                key=lambda x: x[0]["publish_at"])
 for q, f in items:
     when = datetime.fromisoformat(q["publish_at"])

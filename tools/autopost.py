@@ -49,7 +49,7 @@ last_yt = 0
 last_fb = 0
 while True:
     sync_in()
-    if not Path("PAUSE_YOUTUBE").exists() and any(Path("ytqueue").glob("*.json")) and time.time() - last_yt > 45 * 60 and os.environ.get("YT_TOKEN"):
+    if any(Path("ytqueue").glob("catchthat-*.json" if Path("PAUSE_YOUTUBE").exists() else "*.json")) and time.time() - last_yt > 45 * 60 and os.environ.get("YT_TOKEN"):
         print("== YouTube uploads", flush=True)
         sh(sys.executable, "tools/yt_cloud_upload.py"); last_yt = time.time()
         save("Upload queued YouTube Shorts")
