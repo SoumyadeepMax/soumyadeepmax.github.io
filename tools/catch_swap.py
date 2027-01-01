@@ -42,7 +42,7 @@ for who in [w for w in ("plotpop", "noodleton", "gamerrush", "fourth") if os.env
             if not new:
                 if pub and kind in fresh: print(" ", j["k"], "public, next run"); continue
                 if at and when(at) < datetime.now(timezone.utc) + timedelta(minutes=30): print(" ", j["k"], "too close to its release, left alone"); continue
-                if used >= CAP: print("  daily cap reached"); break
+                if used >= CAP and who != "plotpop": print("  daily cap reached"); break
                 if pub: fresh.add(kind)
                 if not GO: print("  would swap", j["k"], at or "public"); continue
                 state = {**({"privacyStatus": "private", "publishAt": at} if at else {"privacyStatus": "public"}), "selfDeclaredMadeForKids": False}
