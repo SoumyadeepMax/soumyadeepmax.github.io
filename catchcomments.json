@@ -69,5 +69,34 @@
   "first": "2027-01-01T21:00:00+05:30",
   "last": "2027-01-06T05:00:00+05:30",
   "hours": 4
+ },
+ "gamerrush": {
+  "channel": "UCijdPCsULnHkpu5pasxsn8w",
+  "videos": {
+   "vdZJ7AbZ6AM": "rates",
+   "iIQhXjWpAA0": "short-discord",
+   "oYszdI6RGIg": "setup",
+   "hBWBsRnLYio": "payout",
+   "-ifSBxb1Or8": "short-rates",
+   "G52wkPEoiI0": "mistakes",
+   "31wUZaXujWc": "settings",
+   "nVLYdMLPrLg": "short-quest",
+   "s5ao9QfuyOw": "quests",
+   "MZ1XNjMjnYE": "party",
+   "iwLCGlHsIng": "short-party",
+   "xuhqGcY_fh4": "whop",
+   "AR_DkVQEjQM": "cs2",
+   "LetIPMJPZo8": "short-upi",
+   "HRPVhC31kh8": "honest",
+   "UL03HsioHUI": "privacy",
+   "GLz37RVrtxo": "short-manual",
+   "B-Ba_6QwYa0": "storage",
+   "G5_AZz3-ynE": "best3",
+   "WCWh-BF6Vm4": "short-mobile",
+   "-j1lcQbNgc0": "weekplan",
+   "2d7t-n5UVpo": "referral",
+   "cP6QkeLZ5Qc": "short-goal",
+   "lafd7q4h-_Y": "faq"
+  }
  }
 }

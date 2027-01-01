@@ -24,7 +24,7 @@ def next_slot(t):
     return s if s <= b else None
 
 YT = {}
-for who, env in (("plotpop", "YT_COMMENT_PLOTPOP"), ("noodleton", "YT_COMMENT_NOODLETON")):
+for who, env in (("plotpop", "YT_COMMENT_PLOTPOP"), ("noodleton", "YT_COMMENT_NOODLETON"), ("gamerrush", "YT_COMMENT_GAMERRUSH")):
     if not os.environ.get(env): print(who, "no sign-in"); continue
     c = Credentials.from_authorized_user_info(json.loads(os.environ[env])); c.refresh(Request())
     YT[who] = build("youtube", "v3", credentials=c, cache_discovery=False)
