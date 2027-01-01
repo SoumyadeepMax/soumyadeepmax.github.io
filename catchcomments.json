@@ -64,5 +64,10 @@
    "zig6DC3scf8": "best3",
    "Bbszg4B1wOM": "short-mobile"
   }
+ },
+ "slots": {
+  "first": "2027-01-01T21:00:00+05:30",
+  "last": "2027-01-06T05:00:00+05:30",
+  "hours": 4
  }
 }

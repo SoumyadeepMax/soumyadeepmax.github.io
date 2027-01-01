@@ -1,5 +1,5 @@
 name: CatchThat comments
-# Adds the owner's link comment to CatchThat videos after they go public. Runs after every Autopost run (about hourly).
+# Adds the owner's link comment to CatchThat videos after they go public. Started about hourly; waits for the next release time and comments at once.
 on:
   workflow_run:
     workflows: ["Autopost"]
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   comment:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 130
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q google-api-python-client google-auth
