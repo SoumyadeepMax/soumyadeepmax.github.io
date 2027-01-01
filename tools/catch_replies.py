@@ -11,11 +11,11 @@ RUDE = re.compile(r"https?://|www\.|t\.me|telegram|whatsapp|\b(mc|bc|bkl|chutiya
 R = [
  (r"\b(scam|fraud|fake|real|legit|asli|nakli|trust|safe)\b|फ्रॉड|असली|नकली|फेक", ["Kamai ki guarantee nahi hai, har session check hota hai aur recordings research/AI ke liye share ho sakti hain. Privacy policy padhkar khud decide karo."]),
  (r"\b(mobile|phone|android|ios|iphone|mac|laptop|controller|ps[45]|xbox)\b|मोबाइल|फोन", ["Abhi sirf Windows 10/11 PC ya laptop par chalta hai, keyboard aur mouse ke saath."]),
- (r"\b(upi|bank|withdraw\w*|cash ?out|payout|payment|whop|paytm|gpay)\b|यूपीआई|बैंक|पेमेंट", ["Cash out Whop se hota hai, minimum $10. Direct UPI abhi nahi hai."]),
- (r"\b(discord|sign ?in|login|log in)\b|डिस्कॉर्ड|लॉगिन", ["Discord se sign in karo, aur account kam se kam 7 din purana hona chahiye, warna Earn nahi chalega."]),
+ (r"\b(upi|bank|withdraw\w*|cash ?out|payout|payment|whop|paytm|gpay)\b|यूपीआई|बैंक|पेमेंट", ["Cash out tabhi hota hai jab $10 poore ho jaye. Paisa Whop mein aata hai, lagbhag 24 ghante mein. Direct UPI abhi nahi hai."]),
+ (r"\b(discord|sign ?in|login|log in)\b|डिस्कॉर्ड|लॉगिन", ["Discord account kam se kam 7 din purana hona chahiye, warna Earn nahi chalega."]),
  (r"\b(which|konsa|kaunsa|konse|kaunse|kon ?si|kaunsi)\b.*\bgames?\b|\b(rate|rates|per hour|kitna|kitne|how much)\b|कितना|कितने|कौन ?सा", ["Rate game ke hisaab se $0.30 se $3 per accepted hour hai. $3 wale games mein quest ya mission zaroori hai."]),
  (r"\b(link|download|install|website|app ?name|app ka naam|referral|invite|code)\b|लिंक|डाउनलोड", ["Ye raha download link."]),
- (r"\b(how|kaise|kese|start|join|setup|help|batao|bata do)\b|कैसे|बताओ", ["Download karo, Discord se sign in karo, Earn on karo, game khelo aur recording submit karo."]),
+ (r"\b(how|kaise|kese|start|join|setup|help|batao|bata do)\b|कैसे|बताओ", ["Link se app download karo, Earn on karo, game khelo aur recording submit karo. $10 hone par cash out kar sakte ho."]),
 ]
 HELLO = ["Shukriya poochne ke liye!", "Achha sawaal!", "Thanks for asking!"]
 END = ["Mera referral link: {l}", "Link (mera referral hai): {l}", "Yahan se join kar sakte ho, mera referral link hai: {l}"]
@@ -26,7 +26,7 @@ def answer(text, seed, short):
     for pat, a in R:
         if re.search(pat, t, re.I):
             n = zlib.crc32(seed.encode())
-            return f"{HELLO[n % 3]} {a[0]} {END[n // 3 % 3].format(l=LINK)}" + (" (Shorts par link tap nahi hota, channel profile mein bhi hai)" if short else "")
+            return f"{HELLO[n % 3]} {a[0]} Hamesha Discord se hi sign in karna. {END[n // 3 % 3].format(l=LINK)}" + (" (Shorts par link tap nahi hota, channel profile mein bhi hai)" if short else "")
     return None
 
 def run(who, tok):
