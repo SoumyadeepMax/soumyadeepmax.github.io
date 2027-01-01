@@ -33,6 +33,8 @@ for who, env in (("plotpop", "YT_COMMENT_PLOTPOP"), ("noodleton", "YT_COMMENT_NO
         YT[who] = y
     except Exception as e: print(who, "skipped this run:", type(e).__name__, str(e)[-160:], flush=True)   # one channel's trouble must not stop the others
 
+hard = []   # real failures; a used-up daily allowance is normal and clears by itself at 13:30 in India
+out = lambda e: "quota" in str(e).lower()
 done = {w: set() for w in YT}   # videos known to have the comment
 
 def videos(who):
@@ -71,15 +73,16 @@ def sweep(who):
                 print(" ", who, v, V[v], "commented" if GO else "would comment", f"{now():%H:%M:%S} UTC", flush=True)
             done[who].add(v); new += 1
         except HttpError as e:
-            fail += 1; print(" ", who, v, V[v], "failed", e.resp.status, e.reason[:120], flush=True)
+            fail += 1; hard.extend([] if out(e) else [v]); print(" ", who, v, V[v], "failed", e.resp.status, e.reason[:120], flush=True)
     return new, fail
 
 def safe(who):
     try: return sweep(who)
-    except Exception as e: print(" ", who, type(e).__name__, str(e)[:120], flush=True); return 0, 1
+    except Exception as e:
+        hard.extend([] if out(e) else [who]); print(" ", who, "daily allowance used up, later runs catch up" if out(e) else f"{type(e).__name__} {str(e)[:120]}", flush=True); return 0, 1
 
 slot = next_slot(now() - timedelta(minutes=10))   # a release up to 10 minutes ago still counts as this one
-bad = sum([safe(w)[1] for w in YT])
+for w in YT: safe(w)
 if slot and "--nowait" not in sys.argv and slot - now() < timedelta(minutes=WAIT):
     print("waiting for the release at", slot.isoformat(), flush=True)
     time.sleep(max(0, (slot - now()).total_seconds()))
@@ -89,8 +92,8 @@ if slot and "--nowait" not in sys.argv and slot - now() < timedelta(minutes=WAIT
         r = {w: safe(w) for w in list(left)}
         left -= {w for w, (n, f) in r.items() if n and not f}
         if left: time.sleep(15)
-    bad = 0
+    hard.clear()
     print("finished; no new public video on:", sorted(left) or "none", flush=True)
 else:
     print("next release:", slot.isoformat() if slot else "none left", flush=True)
-sys.exit(1 if bad else 0)
+sys.exit(1 if hard else 0)

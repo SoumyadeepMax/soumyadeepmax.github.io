@@ -79,5 +79,5 @@ if __name__ == "__main__":
         tok = os.environ.get("YT_COMMENT_" + w.upper())
         if not tok: print(w, "no sign-in"); continue
         try: run(w, tok)
-        except Exception as e: bad = 1; print(w, type(e).__name__, str(e)[:160], flush=True)
+        except Exception as e: bad = bad or int("quota" not in str(e).lower()); print(w, type(e).__name__, str(e)[:160], flush=True)
     sys.exit(bad)

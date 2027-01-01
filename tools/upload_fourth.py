@@ -15,9 +15,13 @@ now = lambda: datetime.now(timezone.utc)
 if now() > datetime.fromisoformat(Q["stop"]): sys.exit(print("finished: past the last day"))
 c = Credentials.from_authorized_user_info(json.loads(os.environ["YT_COMMENT_FOURTH"])); c.refresh(Request())
 yt = build("youtube", "v3", credentials=c, cache_discovery=False)
-me = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]
-assert me["id"] == Q["channel"], "wrong channel"
-up = yt.playlistItems().list(part="snippet", playlistId=me["contentDetails"]["relatedPlaylists"]["uploads"], maxResults=50).execute()["items"]
+try:
+    me = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]
+    assert me["id"] == Q["channel"], "wrong channel"
+    up = yt.playlistItems().list(part="snippet", playlistId=me["contentDetails"]["relatedPlaylists"]["uploads"], maxResults=50).execute()["items"]
+except HttpError as e:
+    if "quota" in str(e).lower(): sys.exit(print("daily allowance used up, a later run continues"))
+    raise
 have = {x["snippet"]["title"] for x in up}
 left = [v for v in Q["videos"] if v["title"] not in have]
 print(len(Q["videos"]) - len(left), "already there,", len(left), "to upload", flush=True)
