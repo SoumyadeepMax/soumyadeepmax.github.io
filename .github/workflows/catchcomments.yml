@@ -1,0 +1,25 @@
+name: CatchThat comments
+# Adds the owner's link comment to CatchThat videos after they go public. Runs after every Autopost run (about hourly).
+on:
+  workflow_run:
+    workflows: ["Autopost"]
+    types: [completed]
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: catchcomments
+  cancel-in-progress: false
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q google-api-python-client google-auth
+      - env:
+          YT_COMMENT_PLOTPOP: ${{ secrets.YT_COMMENT_PLOTPOP }}
+          YT_COMMENT_NOODLETON: ${{ secrets.YT_COMMENT_NOODLETON }}
+        run: python3 tools/catch_comments.py --go
