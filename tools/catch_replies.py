@@ -1,0 +1,68 @@
+"""Answer viewers' questions on the CatchThat videos of all four channels (GitHub Actions, about hourly).
+Kept narrow on purpose, because mass link replies break YouTube's spam rules: only CatchThat videos, only comments that ask something
+we have a true answer to, one reply per person per video, at most MAX per channel per run, never to our own channels or comments with links."""
+import json, os, re, sys, zlib
+from datetime import datetime, timedelta, timezone
+
+LINK, MAX, GO = "https://catchthat.live/i/C0oOeC29", 5, "--go" in sys.argv
+WHO = {"plotpop": "UCboSDCOTc9hdqTETN9szHfw", "noodleton": "UCjeSQ0pP_QOBea1WO9Zkxsw", "gamerrush": "UCijdPCsULnHkpu5pasxsn8w", "fourth": "UCFx-E6UcX3shY7-FYRKAslw"}
+RUDE = re.compile(r"https?://|www\.|t\.me|telegram|whatsapp|\b(mc|bc|bkl|chutiya|madarchod|bhenchod|fuck|bitch)\b", re.I)
+# first match wins; every answer is a fact from CatchThat's own site or the owner
+R = [
+ (r"\b(scam|fraud|fake|real|legit|asli|nakli|trust|safe)\b|फ्रॉड|असली|नकली|फेक", ["Kamai ki guarantee nahi hai, har session check hota hai aur recordings research/AI ke liye share ho sakti hain. Privacy policy padhkar khud decide karo."]),
+ (r"\b(mobile|phone|android|ios|iphone|mac|laptop|controller|ps[45]|xbox)\b|मोबाइल|फोन", ["Abhi sirf Windows 10/11 PC ya laptop par chalta hai, keyboard aur mouse ke saath."]),
+ (r"\b(upi|bank|withdraw\w*|cash ?out|payout|payment|whop|paytm|gpay)\b|यूपीआई|बैंक|पेमेंट", ["Cash out Whop se hota hai, minimum $10. Direct UPI abhi nahi hai."]),
+ (r"\b(discord|sign ?in|login|log in)\b|डिस्कॉर्ड|लॉगिन", ["Discord se sign in karo, aur account kam se kam 7 din purana hona chahiye, warna Earn nahi chalega."]),
+ (r"\b(which|konsa|kaunsa|konse|kaunse|kon ?si|kaunsi)\b.*\bgames?\b|\b(rate|rates|per hour|kitna|kitne|how much)\b|कितना|कितने|कौन ?सा", ["Rate game ke hisaab se $0.30 se $3 per accepted hour hai. $3 wale games mein quest ya mission zaroori hai."]),
+ (r"\b(link|download|install|website|app ?name|app ka naam|referral|invite|code)\b|लिंक|डाउनलोड", ["Ye raha download link."]),
+ (r"\b(how|kaise|kese|start|join|setup|help|batao|bata do)\b|कैसे|बताओ", ["Download karo, Discord se sign in karo, Earn on karo, game khelo aur recording submit karo."]),
+]
+HELLO = ["Shukriya poochne ke liye!", "Achha sawaal!", "Thanks for asking!"]
+END = ["Mera referral link: {l}", "Link (mera referral hai): {l}", "Yahan se join kar sakte ho, mera referral link hai: {l}"]
+
+def answer(text, seed, short):
+    t = text.strip()
+    if not t or RUDE.search(t): return None
+    for pat, a in R:
+        if re.search(pat, t, re.I):
+            n = zlib.crc32(seed.encode())
+            return f"{HELLO[n % 3]} {a[0]} {END[n // 3 % 3].format(l=LINK)}" + (" (Shorts par link tap nahi hota, channel profile mein bhi hai)" if short else "")
+    return None
+
+def run(who, tok):
+    from google.oauth2.credentials import Credentials; from google.auth.transport.requests import Request; from googleapiclient.discovery import build
+    c = Credentials.from_authorized_user_info(json.loads(tok)); c.refresh(Request())
+    yt, me = build("youtube", "v3", credentials=c, cache_discovery=False), WHO[who]
+    assert yt.channels().list(part="id", mine=True).execute()["items"][0]["id"] == me, "wrong channel"
+    V, page = {}, None
+    for _ in range(4):
+        r = yt.playlistItems().list(part="snippet", playlistId="UU" + me[2:], maxResults=50, pageToken=page).execute()
+        V.update({x["snippet"]["resourceId"]["videoId"]: x["snippet"]["title"] for x in r["items"] if LINK in x["snippet"]["description"]})
+        page = r.get("nextPageToken")
+        if not page: break
+    T = yt.commentThreads().list(part="snippet,replies", allThreadsRelatedToChannelId=me, order="time", maxResults=100, textFormat="plainText").execute()["items"]
+    aid = lambda s: s.get("authorChannelId", {}).get("value")
+    todo, had, sent = [], set(), 0
+    for t in T:
+        s = t["snippet"]; top = s["topLevelComment"]["snippet"]; v = s.get("videoId")
+        if v not in V or aid(top) in WHO.values(): continue
+        reps = [x["snippet"] for x in t.get("replies", {}).get("comments", [])]
+        if s["totalReplyCount"] > len(reps): reps = [x["snippet"] for x in yt.comments().list(part="snippet", parentId=t["id"], maxResults=100).execute()["items"]]
+        if any(aid(x) == me for x in reps): had.add((aid(top), v)); continue
+        if s.get("canReply") and datetime.fromisoformat(top["publishedAt"].replace("Z", "+00:00")) > datetime.now(timezone.utc) - timedelta(days=3): todo.append((t["id"], v, top))
+    print(who, len(V), "CatchThat videos,", len(todo), "unanswered viewer comments", flush=True)
+    for cid, v, top in reversed(todo):
+        a = answer(top["textDisplay"], cid, "#shorts" in V[v].lower())
+        if not a or (aid(top), v) in had or sent >= MAX: continue
+        if GO: yt.comments().insert(part="snippet", body={"snippet": {"parentId": cid, "textOriginal": a}}).execute()
+        had.add((aid(top), v)); sent += 1
+        print("  replied" if GO else "  would reply", v, "|", a[:90] if not os.environ.get("GITHUB_ACTIONS") else "", flush=True)
+
+if __name__ == "__main__":
+    bad = 0
+    for w in WHO:
+        tok = os.environ.get("YT_COMMENT_" + w.upper())
+        if not tok: print(w, "no sign-in"); continue
+        try: run(w, tok)
+        except Exception as e: bad = 1; print(w, type(e).__name__, str(e)[:160], flush=True)
+    sys.exit(bad)

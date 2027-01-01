@@ -1,0 +1,24 @@
+name: CatchThat replies
+# Answers viewers' questions on the CatchThat videos. Started about hourly by the Autopost timer. To stop the replies: disable this workflow.
+on:
+  schedule:
+    - cron: "27 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: catchreplies
+  cancel-in-progress: false
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q google-api-python-client google-auth
+      - env:
+          YT_COMMENT_PLOTPOP: ${{ secrets.YT_COMMENT_PLOTPOP }}
+          YT_COMMENT_NOODLETON: ${{ secrets.YT_COMMENT_NOODLETON }}
+          YT_COMMENT_GAMERRUSH: ${{ secrets.YT_COMMENT_GAMERRUSH }}
+          YT_COMMENT_FOURTH: ${{ secrets.YT_COMMENT_FOURTH }}
+        run: python3 tools/catch_replies.py --go
