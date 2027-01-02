@@ -2,7 +2,7 @@
 (Frost Slayer, fifthqueue.json; ShortPop, sixthqueue.json). GitHub Actions, about hourly. YouTube allows a channel only so many uploads a day (about 10 on
 the fourth, about 7 on the fifth), so each run sends what it can and stops at the limit.
 Nothing is stored: a video counts as done when its title is already among the channel's own uploads, so none goes up twice."""
-import json, os, re, subprocess, sys, time
+import atexit, json, os, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from google.oauth2.credentials import Credentials
@@ -30,6 +30,18 @@ except HttpError as e:
     if "quota" in str(e).lower(): sys.exit(print("daily allowance used up, a later run continues"))
     raise
 have = {x["snippet"]["title"] for x in up}
+miss = {}   # thumbnails YouTube refused (a channel without phone verification, or too many at once): listed in enthumbs.json, the thumbnail job sets them later
+
+def save():
+    if not miss or not os.environ.get("GITHUB_ACTIONS"): return
+    run = lambda *a: subprocess.run(a).returncode
+    run("git", "config", "user.name", "plotpop-bot"); run("git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+    for _ in range(5):
+        run("git", "pull", "-q", "--rebase")
+        F = Path("enthumbs.json"); L = json.loads(F.read_text()); L.setdefault(WHO, {}).update(miss); F.write_text(json.dumps(L, indent=1) + "\n")
+        run("git", "add", "enthumbs.json"); run("git", "commit", "-q", "-m", "Thumbnails still to set")
+        if not run("git", "push", "-q"): return
+atexit.register(save)
 left = [v for v in Q["videos"] if v["title"] not in have and v.get("was") not in have]   # "was": the title before 1 Jan 22:30; those are replaced by catch_swap.py
 print(len(Q["videos"]) - len(left), "already there,", len(left), "to upload", flush=True)
 for v in left:
@@ -43,5 +55,5 @@ for v in left:
         why = re.findall(r'"reason": "(\w+)"', e.content.decode())[:1]; print("stopped:", why, flush=True)
         sys.exit(0 if why and why[0] in ("uploadLimitExceeded", "quotaExceeded") else 1)
     try: yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(v["thumb"], mimetype="image/jpeg")).execute(); t = "thumbnail set"
-    except HttpError as e: t = f"thumbnail refused {e.resp.status}"
+    except HttpError as e: t = f"thumbnail refused {e.resp.status}"; miss[vid] = v["k"]
     print("uploaded", vid, v["title"], at.isoformat(), t, flush=True); Path(v["asset"]).unlink(missing_ok=True)

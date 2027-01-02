@@ -1,8 +1,8 @@
 name: CatchThat English thumbnails
-# 3 to 6 January 2027, after the daily allowance refills at 13:30 in India; the job itself limits how many it sets per day
+# 3 to 12 January 2027, after the daily allowance refills at 13:30 in India; the job itself limits how many it sets per day
 on:
   schedule:
-    - cron: "9 8,10,13 3-6 1 *"
+    - cron: "9 8,10,13 3-12 1 *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,4 +19,6 @@ jobs:
           YT_COMMENT_NOODLETON: ${{ secrets.YT_COMMENT_NOODLETON }}
           YT_COMMENT_GAMERRUSH: ${{ secrets.YT_COMMENT_GAMERRUSH }}
           YT_COMMENT_FOURTH: ${{ secrets.YT_COMMENT_FOURTH }}
+          YT_COMMENT_FIFTH: ${{ secrets.YT_COMMENT_FIFTH }}
+          YT_COMMENT_SIXTH: ${{ secrets.YT_COMMENT_SIXTH }}
         run: python3 tools/en_thumbs.py

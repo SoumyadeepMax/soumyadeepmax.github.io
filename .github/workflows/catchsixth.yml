@@ -5,7 +5,7 @@ on:
     - cron: "57 * * * *"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: catchsixth
   cancel-in-progress: false
