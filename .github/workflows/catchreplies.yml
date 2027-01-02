@@ -2,7 +2,7 @@ name: CatchThat replies
 # Answers viewers' questions on the CatchThat videos. Started about hourly by the Autopost timer. To stop the replies: disable this workflow.
 on:
   schedule:
-    - cron: "27 * * * *"
+    - cron: "27 */4 * * *"   # only a spare: the Autopost timer starts this job every hour
   workflow_dispatch:
 permissions:
   contents: read

@@ -2,7 +2,7 @@ name: CatchThat fourth channel
 # Uploads the remaining CatchThat videos to the fourth channel as its daily limit allows. Started about hourly by the Autopost timer.
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17 */4 * * *"   # only a spare: the Autopost timer starts this job every hour
   workflow_dispatch:
 permissions:
   contents: read

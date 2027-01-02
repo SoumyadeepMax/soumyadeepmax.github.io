@@ -2,7 +2,7 @@ name: CatchThat fifth channel
 # Uploads the CatchThat videos to the fifth channel (Frost Slayer, fifthqueue.json) as its daily limit allows. Started about hourly by the Autopost timer.
 on:
   schedule:
-    - cron: "47 * * * *"
+    - cron: "47 */4 * * *"   # only a spare: the Autopost timer starts this job every hour
   workflow_dispatch:
 permissions:
   contents: write

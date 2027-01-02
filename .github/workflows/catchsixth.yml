@@ -2,7 +2,7 @@ name: CatchThat sixth channel
 # Uploads the CatchThat videos to the sixth channel (ShortPop, sixthqueue.json) as its daily limit allows. Started about hourly by the Autopost timer.
 on:
   schedule:
-    - cron: "57 * * * *"
+    - cron: "57 */4 * * *"   # only a spare: the Autopost timer starts this job every hour
   workflow_dispatch:
 permissions:
   contents: write

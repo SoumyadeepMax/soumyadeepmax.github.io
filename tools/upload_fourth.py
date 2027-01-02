@@ -42,10 +42,24 @@ def save():
         run("git", "add", "enthumbs.json"); run("git", "commit", "-q", "-m", "Thumbnails still to set")
         if not run("git", "push", "-q"): return
 atexit.register(save)
+IST, last = timezone(timedelta(hours=5, minutes=30)), None
+
+def when(v):
+    """The video's own time; if that has passed (the upload limit held it back), the next odd hour in India, where the link-comment job
+    is waiting anyway, and never the same hour as the late video before it."""
+    global last
+    at, late = datetime.fromisoformat(v["at"]), now() + timedelta(minutes=20)
+    if at < late or (last and at <= last):
+        at = late.astimezone(IST).replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)
+        if at.hour % 2 == 0: at += timedelta(hours=1)
+        if last and at <= last: at = last + timedelta(hours=2)
+    last = at
+    return at.astimezone(timezone.utc)
+
 left = [v for v in Q["videos"] if v["title"] not in have and v.get("was") not in have]   # "was": the title before 1 Jan 22:30; those are replaced by catch_swap.py
 print(len(Q["videos"]) - len(left), "already there,", len(left), "to upload", flush=True)
 for v in left:
-    at = max(datetime.fromisoformat(v["at"]), now() + timedelta(minutes=20)).astimezone(timezone.utc)
+    at = when(v)
     body = {"snippet": {"title": v["title"], "description": v["description"], "tags": v.get("tags", Q["tags"]), "categoryId": "20", "defaultLanguage": v.get("lang", "hi"), "defaultAudioLanguage": v.get("lang", "hi")},
             "status": {"privacyStatus": "private", "publishAt": at.strftime("%Y-%m-%dT%H:%M:%SZ"), "selfDeclaredMadeForKids": False}}
     if "--go" not in sys.argv: print("would upload", v["title"], at); continue

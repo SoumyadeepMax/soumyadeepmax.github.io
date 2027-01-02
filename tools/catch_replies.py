@@ -72,6 +72,11 @@ def run(who, tok):
     c = Credentials.from_authorized_user_info(json.loads(tok)); c.refresh(Request())
     yt, me = build("youtube", "v3", credentials=c, cache_discovery=False), WHO[who]
     assert yt.channels().list(part="id", mine=True).execute()["items"][0]["id"] == me, "wrong channel"
+    T = yt.commentThreads().list(part="snippet,replies", allThreadsRelatedToChannelId=me, order="time", maxResults=100, textFormat="plainText").execute()["items"]
+    aid = lambda s: s.get("authorChannelId", {}).get("value")
+    fresh = lambda top: datetime.fromisoformat(top["publishedAt"].replace("Z", "+00:00")) > datetime.now(timezone.utc) - timedelta(days=3)
+    if not any(aid(t["snippet"]["topLevelComment"]["snippet"]) not in WHO.values() and fresh(t["snippet"]["topLevelComment"]["snippet"]) for t in T):
+        print(who, "no viewer comment in the last 3 days", flush=True); return   # the list of videos (up to 4 units of the daily allowance) is read only when there is something to answer
     V, EN, page = {}, set(), None
     for _ in range(4):
         r = yt.playlistItems().list(part="snippet", playlistId="UU" + me[2:], maxResults=50, pageToken=page).execute()
@@ -79,8 +84,6 @@ def run(who, tok):
         EN |= {x["snippet"]["resourceId"]["videoId"] for x in r["items"] if "This is my referral link" in x["snippet"]["description"]}
         page = r.get("nextPageToken")
         if not page: break
-    T = yt.commentThreads().list(part="snippet,replies", allThreadsRelatedToChannelId=me, order="time", maxResults=100, textFormat="plainText").execute()["items"]
-    aid = lambda s: s.get("authorChannelId", {}).get("value")
     todo, had, sent = [], set(), 0
     for t in T:
         s = t["snippet"]; top = s["topLevelComment"]["snippet"]; v = s.get("videoId")
@@ -88,7 +91,7 @@ def run(who, tok):
         reps = [x["snippet"] for x in t.get("replies", {}).get("comments", [])]
         if s["totalReplyCount"] > len(reps): reps = [x["snippet"] for x in yt.comments().list(part="snippet", parentId=t["id"], maxResults=100).execute()["items"]]
         if any(aid(x) == me for x in reps): had.add((aid(top), v)); continue
-        if s.get("canReply") and datetime.fromisoformat(top["publishedAt"].replace("Z", "+00:00")) > datetime.now(timezone.utc) - timedelta(days=3): todo.append((t["id"], v, top))
+        if s.get("canReply") and fresh(top): todo.append((t["id"], v, top))
     print(who, len(V), "CatchThat videos,", len(todo), "unanswered viewer comments", flush=True)
     for cid, v, top in reversed(todo):
         a = answer(top["textDisplay"], cid, "#shorts" in V[v].lower(), v in EN)
