@@ -1,0 +1,23 @@
+name: CatchThat English thumbnails
+# 2 and 3 January 2027 only, right after the daily allowance refills at 13:30 in India
+on:
+  schedule:
+    - cron: "3,23 8 2 1 *"
+    - cron: "33 9,11 2 1 *"
+    - cron: "3 8 3 1 *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: enthumbs
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q google-api-python-client google-auth
+      - env:
+          YT_COMMENT_NOODLETON: ${{ secrets.YT_COMMENT_NOODLETON }}
+          YT_COMMENT_GAMERRUSH: ${{ secrets.YT_COMMENT_GAMERRUSH }}
+        run: python3 tools/en_thumbs.py

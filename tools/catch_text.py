@@ -9,6 +9,12 @@ def clean(d):
     d = d.replace("CatchThat app har game", "Ye app har game").replace("CatchThat par khelne", "App par khelne").replace("CatchThat", "Ye app")
     return d if PC in d else d.replace("Download link: " + LINK, "Download link: " + LINK + "\n" + PC, 1)
 
+def comment_en(short):
+    """For the English videos (keys that start with en-)."""
+    pc = "💻 The download only works on a Windows PC. On a phone? Tap 'Send to my PC'."
+    tail = "Sign in with Discord (account at least 7 days old). This is my referral link: if you join and play 10 accepted minutes, I get $4."
+    return (f"👉 THE LINK IS ON MY PROFILE! Tap my channel name to find it.\nOr type it: {LINK}" if short else f"🎮 Download link: {LINK}") + f"\n{pc}\n{tail}"
+
 def comment(short, ask):
     tail = "Discord se sign in karo (account 7 din purana ho). Mera referral link hai, aap join karke 10 accepted minutes khelte ho to mujhe $4 milte hain."
     if short: return f"👉 LINK MERE PROFILE PAR HAI! Channel ke naam par tap karo, link wahin milega.\nYa type karo: {LINK}\n{PC}\n{tail}" + (f" {ask} 👇" if ask else "")

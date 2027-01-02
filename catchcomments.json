@@ -30,7 +30,12 @@
   "channel": "UCboSDCOTc9hdqTETN9szHfw",
   "videos": {
    "GFsAwzPit8A": "guide",
-   "Cb6UZEspSpE": "guide-45s"
+   "Cb6UZEspSpE": "guide-45s",
+   "jNS-ATLA2lc": "en-short-proof",
+   "uSjVT4up3F8": "en-games",
+   "pKowTP20M4A": "en-short-games",
+   "ESxgSnwT-Kc": "en-proof",
+   "iarJjeRKBp8": "en-short-friend"
   }
  },
  "noodleton": {
@@ -62,13 +67,25 @@
    "b41AanPWNqM": "short-goal",
    "VLbpPCmR9Mk": "faq",
    "zig6DC3scf8": "best3",
-   "Bbszg4B1wOM": "short-mobile"
+   "Bbszg4B1wOM": "short-mobile",
+   "Ko_ee_Ly_bM": "en-proof",
+   "-mKz3CBLTso": "en-short-games",
+   "ybAnDTFJUzA": "en-games",
+   "efO0BY1lhwA": "en-short-friend",
+   "627C_K5dRMk": "en-short-proof"
   }
  },
  "slots": {
   "first": "2027-01-01T21:00:00+05:30",
   "last": "2027-01-06T05:00:00+05:30",
-  "hours": 4
+  "hours": 4,
+  "english": [
+   "2027-01-02T11:00:00+05:30",
+   "2027-01-02T15:00:00+05:30",
+   "2027-01-02T19:00:00+05:30",
+   "2027-01-02T23:00:00+05:30",
+   "2027-01-03T11:00:00+05:30"
+  ]
  },
  "gamerrush": {
   "channel": "UCijdPCsULnHkpu5pasxsn8w",
@@ -96,7 +113,12 @@
    "-j1lcQbNgc0": "weekplan",
    "2d7t-n5UVpo": "referral",
    "cP6QkeLZ5Qc": "short-goal",
-   "lafd7q4h-_Y": "faq"
+   "lafd7q4h-_Y": "faq",
+   "sYnvVUJVWno": "en-short-games",
+   "9rIbNBxPQdI": "en-proof",
+   "rCJ1Iky_EXs": "en-short-friend",
+   "ifqpq2cPlGY": "en-games",
+   "i66-mc2r0TI": "en-short-proof"
   }
  },
  "fourth": {

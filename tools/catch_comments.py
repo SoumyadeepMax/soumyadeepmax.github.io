@@ -10,7 +10,7 @@ from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
-from catch_text import comment
+from catch_text import comment, comment_en
 
 CODE = "catchthat.live/i/C0oOeC29"
 GO, WAIT = "--go" in sys.argv, 100
@@ -22,7 +22,8 @@ def next_slot(t):
     a, b = (datetime.fromisoformat(x) for x in (CFG["slots"]["first"], CFG["slots"]["last"]))
     s = a
     while s <= b and s < t: s += timedelta(hours=CFG["slots"]["hours"])
-    return s if s <= b else None
+    extra = [x for x in map(datetime.fromisoformat, CFG['slots'].get('english', [])) if x >= t]
+    return min(([s] if s <= b else []) + extra, default=None)
 
 YT = {}
 for who, env in (("plotpop", "YT_COMMENT_PLOTPOP"), ("noodleton", "YT_COMMENT_NOODLETON"), ("gamerrush", "YT_COMMENT_GAMERRUSH"), ("fourth", "YT_COMMENT_FOURTH")):
@@ -66,7 +67,7 @@ def sweep(who):
             if any(s.get("authorChannelId", {}).get("value") == me and CODE in s["textDisplay"] for s in S):
                 print(" ", who, v, V[v], "already has it", flush=True)
             else:
-                text = comment('short' in V[v], CFG['ask'].get(V[v], '' if 'short' in V[v] else CFG['ask']['default']))   # links are not clickable on Shorts, so those point to the profile
+                text = comment_en('short' in V[v]) if V[v].startswith('en-') else comment('short' in V[v], CFG['ask'].get(V[v], '' if 'short' in V[v] else CFG['ask']['default']))   # links are not clickable on Shorts, so those point to the profile
                 if GO: yt.commentThreads().insert(part="snippet", body={"snippet": {"videoId": v, "topLevelComment": {"snippet": {"textOriginal": text}}}}).execute()
                 print(" ", who, v, V[v], "commented" if GO else "would comment", f"{now():%H:%M:%S} UTC", flush=True)
             done[who].add(v); new += 1
@@ -85,7 +86,7 @@ if slot and "--nowait" not in sys.argv and slot - now() < timedelta(minutes=WAIT
     print("waiting for the release at", slot.isoformat(), flush=True)
     time.sleep(max(0, (slot - now()).total_seconds()))
     if os.environ.get("GITHUB_ACTIONS"): subprocess.run(["git", "pull", "-q"]); CFG = load()
-    left, end = set(YT), slot + timedelta(minutes=12)
+    left, end = set(YT) - ({'fourth'} if slot in map(datetime.fromisoformat, CFG['slots'].get('english', [])) else set()), slot + timedelta(minutes=12)
     while left and now() < end:
         r = {w: safe(w) for w in list(left)}
         left -= {w for w, (n, f) in r.items() if n and not f}

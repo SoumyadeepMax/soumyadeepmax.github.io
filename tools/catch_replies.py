@@ -34,16 +34,35 @@ R = [
  (r"\b(link|download|install|website|app ?name|app ka naam|referral|invite|code)\b|लिंक|डाउनलोड", ["Ye raha link. Download button sirf PC par chalta hai, phone par 'Send to my PC' dabao. Discord se hi sign in karna."]),
  (r"\b(how (to|do|can|does)|kaise|kese|start|join|setup|help|batao|bata do)\b|कैसे|बताओ", ["PC par link kholke app download karo (phone par 'Send to my PC' dabao), Discord se sign in karo, Earn on karo, game khelo aur recording submit karo."]),
 ]
+# the same answers for the English videos, in the same order
+FIX_EN = [None, None, "The download button only works on a Windows PC. On a phone, tap 'Send to my PC' and download it there.", None,
+ "Sign in with Discord, on an account at least 7 days old. If yours is new, use an older one or wait 7 days. If you signed in another way, uninstall the app and sign in again with Discord.",
+ f"It has to be real gameplay. AFK or bot sessions are not accepted. If it still happens, ask on the app's Discord: {HELP}",
+ "The game has to be an official one from Steam or Epic. Keep automatic recording on, and after closing the game wait a little for the upload.",
+ f"Each session is checked after you submit it, which can take about 24 hours. If it still doesn't show, ask on the app's Discord: {HELP}",
+ f"Please ask on the app's Discord, they can help with that: {HELP}"]
+R_EN = ["10 accepted hours in a week pays $3 extra. The week ends on Sunday; check the offer in the app.",
+ "It has to be an official game, from Steam or Epic.",
+ "The referral only counts when the app is installed from the referral link.",
+ "It has paid me, and I think it's legit. But earnings are not guaranteed, every session is checked, and recordings can be shared for research/AI, so read the privacy policy first.",
+ "Right now it only works on a Windows 10/11 PC or laptop, with keyboard and mouse. If you opened the link on a phone, tap 'Send to my PC'.",
+ "After a session is submitted and checked (about 24 hours), you can cash out from $10 to Whop. Add your bank there after its ID check.",
+ "Always sign in with Discord. The account must be at least 7 days old, or Earn won't work.",
+ "It depends on the game: $0.30 to $3 per accepted hour. The $3 games need story or side quests.",
+ "Here's the link. The download only works on a PC; on a phone, tap 'Send to my PC'. Sign in with Discord.",
+ "Open the link on a PC and download the app, sign in with Discord, turn on Earn, play, then submit the recording."]
+assert len(FIX_EN) == len(FIX) and len(R_EN) == len(R) and all((a is None) == (b[1] is None) for a, b in zip(FIX_EN, FIX))
 HELLO = ["Shukriya poochne ke liye!", "Achha sawaal!", "Thanks for asking!"]
 END = ["Mera referral link: {l}", "Link (mera referral hai): {l}", "Yahan se join kar sakte ho, mera referral link hai: {l}"]
 
-def answer(text, seed, short):
+def answer(text, seed, short, en=False):
     t = text.strip()
     if not t or RUDE.search(t): return None
-    for pat, a in FIX:
-        if re.search(pat, t, re.I | re.S): return a
-    for pat, a in R:
+    for i, (pat, a) in enumerate(FIX):
+        if re.search(pat, t, re.I | re.S): return FIX_EN[i] if en else a
+    for i, (pat, a) in enumerate(R):
         if re.search(pat, t, re.I):
+            if en: return f"Thanks for asking! {R_EN[i]} My referral link: {LINK}" + (" (links can't be tapped on Shorts, so it's on my profile too)" if short else "")
             n = zlib.crc32(seed.encode())
             return f"{HELLO[n % 3]} {a[0]} {END[n // 3 % 3].format(l=LINK)}" + (" (Shorts par link tap nahi hota, channel profile mein bhi hai)" if short else "")
     return None
@@ -53,10 +72,11 @@ def run(who, tok):
     c = Credentials.from_authorized_user_info(json.loads(tok)); c.refresh(Request())
     yt, me = build("youtube", "v3", credentials=c, cache_discovery=False), WHO[who]
     assert yt.channels().list(part="id", mine=True).execute()["items"][0]["id"] == me, "wrong channel"
-    V, page = {}, None
+    V, EN, page = {}, set(), None
     for _ in range(4):
         r = yt.playlistItems().list(part="snippet", playlistId="UU" + me[2:], maxResults=50, pageToken=page).execute()
         V.update({x["snippet"]["resourceId"]["videoId"]: x["snippet"]["title"] for x in r["items"] if LINK in x["snippet"]["description"]})
+        EN |= {x["snippet"]["resourceId"]["videoId"] for x in r["items"] if "This is my referral link" in x["snippet"]["description"]}
         page = r.get("nextPageToken")
         if not page: break
     T = yt.commentThreads().list(part="snippet,replies", allThreadsRelatedToChannelId=me, order="time", maxResults=100, textFormat="plainText").execute()["items"]
@@ -71,7 +91,7 @@ def run(who, tok):
         if s.get("canReply") and datetime.fromisoformat(top["publishedAt"].replace("Z", "+00:00")) > datetime.now(timezone.utc) - timedelta(days=3): todo.append((t["id"], v, top))
     print(who, len(V), "CatchThat videos,", len(todo), "unanswered viewer comments", flush=True)
     for cid, v, top in reversed(todo):
-        a = answer(top["textDisplay"], cid, "#shorts" in V[v].lower())
+        a = answer(top["textDisplay"], cid, "#shorts" in V[v].lower(), v in EN)
         if not a or (aid(top), v) in had or sent >= MAX: continue
         if GO: yt.comments().insert(part="snippet", body={"snippet": {"parentId": cid, "textOriginal": a}}).execute()
         had.add((aid(top), v)); sent += 1
