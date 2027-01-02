@@ -40,7 +40,17 @@
    "ZHFsaz306uc": "en-steps",
    "9_1MX46XR14": "steps",
    "lTd1AGAFxP8": "short-steps",
-   "trIU5Udp3ew": "en-short-steps"
+   "trIU5Udp3ew": "en-short-steps",
+   "SqXZza5yJiw": "en-short-r-mistakes",
+   "kyRy2R3rIVs": "en-short-r-cashout",
+   "twW9Mns6nxc": "en-short-r-weekly",
+   "By8Ax4gdWLs": "en-short-r-quests",
+   "9dIxz13HjZk": "en-short-r-privacy",
+   "126Ot9r09Hc": "en-short-r-referral",
+   "8l-gDOfueYY": "en-short-r-faq",
+   "79biY6VyQyQ": "en-short-r-rates",
+   "d1r7zruq498": "en-short-r-rejected",
+   "29fcRU7yxmM": "en-short-r-start"
   }
  },
  "noodleton": {
@@ -81,7 +91,17 @@
    "AwXOhydLQqk": "en-steps",
    "Eye4Ip_fgRM": "steps",
    "FaaAur-8wAQ": "short-steps",
-   "8qFat3J2luo": "en-short-steps"
+   "8qFat3J2luo": "en-short-steps",
+   "a2ZZBLlfpTY": "en-short-r-quests",
+   "oDqzXOv-EYo": "en-short-r-privacy",
+   "mUwdEfri-ec": "en-short-r-referral",
+   "kdI9pK5bFxg": "en-short-r-faq",
+   "Butl0Si_R4s": "en-short-r-rates",
+   "KX1x6_-Bg2I": "en-short-r-rejected",
+   "yzwA_pjeC_w": "en-short-r-start",
+   "zFkx5x7g1MI": "en-short-r-mistakes",
+   "o_yWAWPkIhs": "en-short-r-cashout",
+   "KpgJFSGpb2w": "en-short-r-weekly"
   }
  },
  "slots": {
@@ -93,11 +113,21 @@
    "2027-01-02T15:00:00+05:30",
    "2027-01-02T19:00:00+05:30",
    "2027-01-02T23:00:00+05:30",
+   "2027-01-03T03:00:00+05:30",
+   "2027-01-03T07:00:00+05:30",
    "2027-01-03T11:00:00+05:30",
    "2027-01-03T15:00:00+05:30",
    "2027-01-03T19:00:00+05:30",
    "2027-01-03T23:00:00+05:30",
-   "2027-01-04T11:00:00+05:30"
+   "2027-01-04T03:00:00+05:30",
+   "2027-01-04T07:00:00+05:30",
+   "2027-01-04T11:00:00+05:30",
+   "2027-01-04T15:00:00+05:30",
+   "2027-01-04T19:00:00+05:30",
+   "2027-01-04T23:00:00+05:30",
+   "2027-01-05T03:00:00+05:30",
+   "2027-01-05T07:00:00+05:30",
+   "2027-01-05T11:00:00+05:30"
   ]
  },
  "gamerrush": {
@@ -135,7 +165,17 @@
    "fv0qNGfyWMk": "en-steps",
    "OpuKenRKGJE": "steps",
    "spyvnhvGBds": "short-steps",
-   "Wjp8615EF64": "en-short-steps"
+   "Wjp8615EF64": "en-short-steps",
+   "ubFWc6w2uRw": "en-short-r-faq",
+   "7oej0ooTf8s": "en-short-r-rates",
+   "YeV21W6gESQ": "en-short-r-rejected",
+   "yBJikLV_fL4": "en-short-r-start",
+   "xgilLakKEjI": "en-short-r-mistakes",
+   "y8pR3nNoCKg": "en-short-r-cashout",
+   "gfrHm3z5u6c": "en-short-r-weekly",
+   "-KIfYga753U": "en-short-r-quests",
+   "OPMBoTr9MdY": "en-short-r-privacy",
+   "rzF9AMk10sU": "en-short-r-referral"
   }
  },
  "fourth": {
