@@ -32,6 +32,10 @@ jobs:
         if: always()
         continue-on-error: true
         run: gh workflow run catchfourth.yml --repo "$REPO"
+      - name: Start the fifth channel uploads
+        if: always()
+        continue-on-error: true
+        run: gh workflow run catchfifth.yml --repo "$REPO"
       - name: Start the CatchThat replies
         if: always()
         continue-on-error: true

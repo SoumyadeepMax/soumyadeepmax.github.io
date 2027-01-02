@@ -26,7 +26,7 @@ def next_slot(t):
     return min(([s] if s <= b else []) + extra, default=None)
 
 YT = {}
-for who, env in (("plotpop", "YT_COMMENT_PLOTPOP"), ("noodleton", "YT_COMMENT_NOODLETON"), ("gamerrush", "YT_COMMENT_GAMERRUSH"), ("fourth", "YT_COMMENT_FOURTH")):
+for who, env in (("plotpop", "YT_COMMENT_PLOTPOP"), ("noodleton", "YT_COMMENT_NOODLETON"), ("gamerrush", "YT_COMMENT_GAMERRUSH"), ("fourth", "YT_COMMENT_FOURTH"), ("fifth", "YT_COMMENT_FIFTH")):
     if not os.environ.get(env): print(who, "no sign-in"); continue
     try:
         c = Credentials.from_authorized_user_info(json.loads(os.environ[env])); c.refresh(Request())
@@ -44,8 +44,8 @@ def videos(who):
     if who == "plotpop":
         for f in Path("ytposted").glob("catchthat-*.json"):
             V.setdefault(json.loads(f.read_text(encoding="utf-8"))["id"], f.stem.removeprefix("catchthat-"))
-    if who == "fourth":   # uploaded online a few at a time: find them by title among the channel's own uploads
-        T = {n: v["k"] for v in json.loads(Path("fourthqueue.json").read_text(encoding="utf-8"))["videos"] for n in (v["title"], v.get("was")) if n}
+    if who in ("fourth", "fifth"):   # uploaded online a few at a time: find them by title among the channel's own uploads
+        T = {n: v["k"] for v in json.loads(Path(who + "queue.json").read_text(encoding="utf-8"))["videos"] for n in (v["title"], v.get("was")) if n}
         for x in YT[who].playlistItems().list(part="snippet", playlistId="UU" + CFG[who]["channel"][2:], maxResults=50).execute()["items"]:
             if x["snippet"]["title"] in T: V.setdefault(x["snippet"]["resourceId"]["videoId"], T[x["snippet"]["title"]])
     W = {x["title"]: x["k"] for x in json.loads(Path("catchswap.json").read_text(encoding="utf-8")) if x["who"] == who} if Path("catchswap.json").exists() else {}

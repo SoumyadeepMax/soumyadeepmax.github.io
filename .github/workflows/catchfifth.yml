@@ -1,0 +1,22 @@
+name: CatchThat fifth channel
+# Uploads the CatchThat videos to the fifth channel (Frost Slayer, fifthqueue.json) as its daily limit allows. Started about hourly by the Autopost timer.
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: catchfifth
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q google-api-python-client google-auth
+      - env:
+          YT_COMMENT_FIFTH: ${{ secrets.YT_COMMENT_FIFTH }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/upload_fourth.py fifth --go
