@@ -1,5 +1,6 @@
 """Upload the CatchThat videos that are still missing on the fourth channel, or with the argument "fifth" or "sixth" on that channel
-(Frost Slayer, fifthqueue.json; ShortPop, sixthqueue.json). GitHub Actions, about hourly. YouTube allows a channel only so many uploads a day (about 10 on
+(Frost Slayer, fifthqueue.json; ShortPop, sixthqueue.json), or "noodleton" / "gamerrush" (the no-name versions that go up as extra
+videos since the swap job was stopped on 2 Jan 2027; catchlater.yml). GitHub Actions, about hourly. YouTube allows a channel only so many uploads a day (about 10 on
 the fourth, about 7 on the fifth), so each run sends what it can and stops at the limit.
 A video counts as done when its title is already among the channel's own uploads, so none goes up twice. The only thing stored is the
 time YouTube last refused an upload (uploadlimit.json): the limit is a rolling 24 hours, so until the oldest upload of that day is 24 hours
@@ -31,7 +32,8 @@ try:
 except HttpError as e:
     if "quota" in str(e).lower(): sys.exit(print("daily allowance used up, a later run continues"))
     raise
-have = {x["snippet"]["title"] for x in up}
+have = {}   # title -> the channel's videos that carry it
+for x in up: have.setdefault(x["snippet"]["title"], set()).add(x["snippet"]["resourceId"]["videoId"])
 LIM, hit = Path("uploadlimit.json"), None   # hit: set when YouTube refuses an upload in this run
 ts = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00"))
 told = (json.loads(LIM.read_text()) if LIM.exists() else {}).get(WHO)
@@ -68,9 +70,13 @@ def when(v):
     last = at
     return at.astimezone(timezone.utc)
 
-left = [v for v in Q["videos"] if v["title"] not in have and v.get("was") not in have]   # "was": the title before 1 Jan 22:30; those are replaced by catch_swap.py
+# "was": the title before 1 Jan 22:30 (the old version stands for this entry). "old": an earlier version that stays on the channel;
+# it does not count as this video even when both carry the same title. "after": not uploaded before this time.
+there = lambda v: bool(have.get(v["title"], set()) - {v.get("old")}) or v.get("was") in have
+left = [v for v in Q["videos"] if not there(v)]
 print(len(Q["videos"]) - len(left), "already there,", len(left), "to upload", flush=True)
 for v in left:
+    if v.get("after") and now() < datetime.fromisoformat(v["after"]): print("not yet:", v["title"], "waits until", v["after"], flush=True); continue
     at = when(v)
     body = {"snippet": {"title": v["title"], "description": v["description"], "tags": v.get("tags", Q["tags"]), "categoryId": "20", "defaultLanguage": v.get("lang", "hi"), "defaultAudioLanguage": v.get("lang", "hi")},
             "status": {"privacyStatus": "private", "publishAt": at.strftime("%Y-%m-%dT%H:%M:%SZ"), "selfDeclaredMadeForKids": False}}

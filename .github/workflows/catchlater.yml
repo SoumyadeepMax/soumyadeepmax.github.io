@@ -1,0 +1,29 @@
+name: CatchThat later additions
+# 3 to 6 January 2027: the swap job (catchfix.yml) was stopped on 2 Jan at the owner's wish. The no-name versions it had not put up
+# yet go out as extra videos instead (noodletonqueue.json, gamerrushqueue.json; the fourth channel's are in fourthqueue.json).
+# Nothing is replaced or hidden. Uploads start after 13:45 on 3 Jan in India, when the daily allowance has refilled.
+on:
+  schedule:
+    - cron: "25 8-20/2 3-6 1 *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: catchlater
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q google-api-python-client google-auth
+      - env:
+          YT_COMMENT_NOODLETON: ${{ secrets.YT_COMMENT_NOODLETON_B || secrets.YT_COMMENT_NOODLETON }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/upload_fourth.py noodleton --go
+      - if: always()
+        env:
+          YT_COMMENT_GAMERRUSH: ${{ secrets.YT_COMMENT_GAMERRUSH_B || secrets.YT_COMMENT_GAMERRUSH }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/upload_fourth.py gamerrush --go
