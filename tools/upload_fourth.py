@@ -1,7 +1,9 @@
 """Upload the CatchThat videos that are still missing on the fourth channel, or with the argument "fifth" or "sixth" on that channel
 (Frost Slayer, fifthqueue.json; ShortPop, sixthqueue.json). GitHub Actions, about hourly. YouTube allows a channel only so many uploads a day (about 10 on
 the fourth, about 7 on the fifth), so each run sends what it can and stops at the limit.
-Nothing is stored: a video counts as done when its title is already among the channel's own uploads, so none goes up twice."""
+A video counts as done when its title is already among the channel's own uploads, so none goes up twice. The only thing stored is the
+time YouTube last refused an upload (uploadlimit.json): the limit is a rolling 24 hours, so until the oldest upload of that day is 24 hours
+old a run does not try again. A refused try still costs daily allowance and a download, and the comment jobs need that allowance."""
 import atexit, json, os, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -30,16 +32,26 @@ except HttpError as e:
     if "quota" in str(e).lower(): sys.exit(print("daily allowance used up, a later run continues"))
     raise
 have = {x["snippet"]["title"] for x in up}
+LIM, hit = Path("uploadlimit.json"), None   # hit: set when YouTube refuses an upload in this run
+ts = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00"))
+told = (json.loads(LIM.read_text()) if LIM.exists() else {}).get(WHO)
+if told and "--force" not in sys.argv:
+    t0, times = ts(told), sorted(ts(x["snippet"]["publishedAt"]) for x in up)
+    if not any(t > t0 for t in times):   # nothing has gone up since YouTube said no
+        day = [t for t in times if t0 - timedelta(hours=24) < t]
+        free = min(day[0] + timedelta(hours=24, minutes=3), t0 + timedelta(hours=24)) if day else t0 + timedelta(hours=3)
+        if now() < free: sys.exit(print("YouTube's daily upload limit was reached at", t0.strftime("%d %b %H:%M UTC") + ";", "the next try is after", free.strftime("%d %b %H:%M UTC")))
 miss = {}   # thumbnails YouTube refused (a channel without phone verification, or too many at once): listed in enthumbs.json, the thumbnail job sets them later
 
 def save():
-    if not miss or not os.environ.get("GITHUB_ACTIONS"): return
+    if not (miss or hit) or not os.environ.get("GITHUB_ACTIONS"): return
     run = lambda *a: subprocess.run(a).returncode
     run("git", "config", "user.name", "plotpop-bot"); run("git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
     for _ in range(5):
         run("git", "pull", "-q", "--rebase")
-        F = Path("enthumbs.json"); L = json.loads(F.read_text()); L.setdefault(WHO, {}).update(miss); F.write_text(json.dumps(L, indent=1) + "\n")
-        run("git", "add", "enthumbs.json"); run("git", "commit", "-q", "-m", "Thumbnails still to set")
+        if miss: F = Path("enthumbs.json"); L = json.loads(F.read_text()); L.setdefault(WHO, {}).update(miss); F.write_text(json.dumps(L, indent=1) + "\n")
+        if hit: L = json.loads(LIM.read_text()) if LIM.exists() else {}; L[WHO] = hit; LIM.write_text(json.dumps(L, indent=1) + "\n")
+        run("git", "add", "enthumbs.json", "uploadlimit.json"); run("git", "commit", "-q", "-m", "Upload limit reached" if hit else "Thumbnails still to set")
         if not run("git", "push", "-q"): return
 atexit.register(save)
 IST, last = timezone(timedelta(hours=5, minutes=30)), None
@@ -67,6 +79,7 @@ for v in left:
     try: vid = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(v["asset"], mimetype="video/mp4", resumable=True)).execute()["id"]
     except HttpError as e:
         why = re.findall(r'"reason": "(\w+)"', e.content.decode())[:1]; print("stopped:", why, flush=True)
+        if why == ["uploadLimitExceeded"]: hit = now().strftime("%Y-%m-%dT%H:%M:%SZ")
         sys.exit(0 if why and why[0] in ("uploadLimitExceeded", "quotaExceeded") else 1)
     try: yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(v["thumb"], mimetype="image/jpeg")).execute(); t = "thumbnail set"
     except HttpError as e: t = f"thumbnail refused {e.resp.status}"; miss[vid] = v["k"]
