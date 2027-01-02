@@ -24,7 +24,8 @@
   "referral": "Abhi join karo aur game khelke kamao",
   "faq": "Abhi join karo aur game khelke kamao",
   "short-mobile": "Abhi join karo aur game khelke kamao",
-  "short-goal": "Abhi join karo aur game khelke kamao"
+  "short-goal": "Abhi join karo aur game khelke kamao",
+  "steps": "Aap sabse pehle kaun sa game khelne wale ho?"
  },
  "plotpop": {
   "channel": "UCboSDCOTc9hdqTETN9szHfw",
@@ -36,7 +37,10 @@
    "pKowTP20M4A": "en-short-games",
    "ESxgSnwT-Kc": "en-proof",
    "iarJjeRKBp8": "en-short-friend",
-   "ZHFsaz306uc": "en-steps"
+   "ZHFsaz306uc": "en-steps",
+   "9_1MX46XR14": "steps",
+   "lTd1AGAFxP8": "short-steps",
+   "trIU5Udp3ew": "en-short-steps"
   }
  },
  "noodleton": {
@@ -74,7 +78,10 @@
    "ybAnDTFJUzA": "en-games",
    "efO0BY1lhwA": "en-short-friend",
    "627C_K5dRMk": "en-short-proof",
-   "AwXOhydLQqk": "en-steps"
+   "AwXOhydLQqk": "en-steps",
+   "Eye4Ip_fgRM": "steps",
+   "FaaAur-8wAQ": "short-steps",
+   "8qFat3J2luo": "en-short-steps"
   }
  },
  "slots": {
@@ -87,7 +94,10 @@
    "2027-01-02T19:00:00+05:30",
    "2027-01-02T23:00:00+05:30",
    "2027-01-03T11:00:00+05:30",
-   "2027-01-03T15:00:00+05:30"
+   "2027-01-03T15:00:00+05:30",
+   "2027-01-03T19:00:00+05:30",
+   "2027-01-03T23:00:00+05:30",
+   "2027-01-04T11:00:00+05:30"
   ]
  },
  "gamerrush": {
@@ -122,7 +132,10 @@
    "rCJ1Iky_EXs": "en-short-friend",
    "ifqpq2cPlGY": "en-games",
    "i66-mc2r0TI": "en-short-proof",
-   "fv0qNGfyWMk": "en-steps"
+   "fv0qNGfyWMk": "en-steps",
+   "OpuKenRKGJE": "steps",
+   "spyvnhvGBds": "short-steps",
+   "Wjp8615EF64": "en-short-steps"
   }
  },
  "fourth": {
