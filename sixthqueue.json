@@ -47,7 +47,7 @@
   },
   {
    "k": "fx-long",
-   "at": "2027-01-03T05:00:00+05:30",
+   "at": "2027-01-02T23:00:00+05:30",
    "asset": "catchthat-fx-hi-long.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/fx-long.jpg",
@@ -171,7 +171,7 @@
   },
   {
    "k": "en-short-r-gta",
-   "at": "2027-01-04T09:00:00+05:30",
+   "at": "2027-01-03T05:00:00+05:30",
    "asset": "catchthat-reel-en-r-gta.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/en-short-r-gta.jpg",
@@ -189,7 +189,7 @@
   },
   {
    "k": "steps",
-   "at": "2027-01-04T13:00:00+05:30",
+   "at": "2027-01-04T09:00:00+05:30",
    "asset": "catchthat-hi-steps.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/steps.jpg",
@@ -206,7 +206,7 @@
   },
   {
    "k": "en-short-games",
-   "at": "2027-01-04T17:00:00+05:30",
+   "at": "2027-01-04T13:00:00+05:30",
    "asset": "catchthat-en-short-games.mp4",
    "release": "reels-queue",
    "thumb": "sixththumbs/en-short-games.jpg",
@@ -224,7 +224,7 @@
   },
   {
    "k": "en-short-r-rates",
-   "at": "2027-01-04T21:00:00+05:30",
+   "at": "2027-01-04T17:00:00+05:30",
    "asset": "catchthat-reel-en-r-rates.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/en-short-r-rates.jpg",
@@ -242,7 +242,7 @@
   },
   {
    "k": "en-short-steps",
-   "at": "2027-01-05T01:00:00+05:30",
+   "at": "2027-01-04T21:00:00+05:30",
    "asset": "catchthat-en-short-steps.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/en-short-steps.jpg",
@@ -260,7 +260,7 @@
   },
   {
    "k": "en-proof",
-   "at": "2027-01-05T05:00:00+05:30",
+   "at": "2027-01-05T01:00:00+05:30",
    "asset": "catchthat-en-proof.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/en-proof.jpg",
@@ -277,7 +277,7 @@
   },
   {
    "k": "en-short-r-quests",
-   "at": "2027-01-05T09:00:00+05:30",
+   "at": "2027-01-05T05:00:00+05:30",
    "asset": "catchthat-reel-en-r-quests.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/en-short-r-quests.jpg",
@@ -295,7 +295,7 @@
   },
   {
    "k": "en-short-proof",
-   "at": "2027-01-05T13:00:00+05:30",
+   "at": "2027-01-05T09:00:00+05:30",
    "asset": "catchthat-en-short-proof.mp4",
    "release": "reels-queue",
    "thumb": "sixththumbs/en-short-proof.jpg",
@@ -313,7 +313,7 @@
   },
   {
    "k": "en-short-r-mistakes",
-   "at": "2027-01-05T17:00:00+05:30",
+   "at": "2027-01-05T13:00:00+05:30",
    "asset": "catchthat-reel-en-r-mistakes.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/en-short-r-mistakes.jpg",
@@ -331,7 +331,7 @@
   },
   {
    "k": "en-steps",
-   "at": "2027-01-05T21:00:00+05:30",
+   "at": "2027-01-05T17:00:00+05:30",
    "asset": "catchthat-en-steps.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/en-steps.jpg",
@@ -348,7 +348,7 @@
   },
   {
    "k": "en-short-r-cashout",
-   "at": "2027-01-06T01:00:00+05:30",
+   "at": "2027-01-05T21:00:00+05:30",
    "asset": "catchthat-reel-en-r-cashout.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/en-short-r-cashout.jpg",
@@ -366,7 +366,7 @@
   },
   {
    "k": "en-short-friend",
-   "at": "2027-01-06T05:00:00+05:30",
+   "at": "2027-01-06T01:00:00+05:30",
    "asset": "catchthat-en-short-friend.mp4",
    "release": "reels-queue",
    "thumb": "sixththumbs/en-short-friend.jpg",
@@ -384,7 +384,7 @@
   },
   {
    "k": "en-short-r-weekly",
-   "at": "2027-01-06T09:00:00+05:30",
+   "at": "2027-01-06T05:00:00+05:30",
    "asset": "catchthat-reel-en-r-weekly.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/en-short-r-weekly.jpg",
@@ -402,7 +402,7 @@
   },
   {
    "k": "en-games",
-   "at": "2027-01-06T13:00:00+05:30",
+   "at": "2027-01-06T09:00:00+05:30",
    "asset": "catchthat-en-games.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/en-games.jpg",
@@ -419,7 +419,7 @@
   },
   {
    "k": "en-short-r-start",
-   "at": "2027-01-06T17:00:00+05:30",
+   "at": "2027-01-06T13:00:00+05:30",
    "asset": "catchthat-reel-en-r-start.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/en-short-r-start.jpg",
@@ -437,7 +437,7 @@
   },
   {
    "k": "en-short-r-honest",
-   "at": "2027-01-06T21:00:00+05:30",
+   "at": "2027-01-06T17:00:00+05:30",
    "asset": "catchthat-reel-en-r-honest.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/en-short-r-honest.jpg",
@@ -455,7 +455,7 @@
   },
   {
    "k": "en-short-r-math",
-   "at": "2027-01-07T01:00:00+05:30",
+   "at": "2027-01-06T21:00:00+05:30",
    "asset": "catchthat-reel-en-r-math.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/en-short-r-math.jpg",
@@ -473,7 +473,7 @@
   },
   {
    "k": "en-short-r-free",
-   "at": "2027-01-07T05:00:00+05:30",
+   "at": "2027-01-07T01:00:00+05:30",
    "asset": "catchthat-reel-en-r-free.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/en-short-r-free.jpg",
@@ -491,7 +491,7 @@
   },
   {
    "k": "en-short-r-best",
-   "at": "2027-01-07T09:00:00+05:30",
+   "at": "2027-01-07T05:00:00+05:30",
    "asset": "catchthat-reel-en-r-best.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/en-short-r-best.jpg",
@@ -509,7 +509,7 @@
   },
   {
    "k": "en-short-r-safety",
-   "at": "2027-01-07T13:00:00+05:30",
+   "at": "2027-01-07T09:00:00+05:30",
    "asset": "catchthat-reel-en-r-safety.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/en-short-r-safety.jpg",
@@ -527,7 +527,7 @@
   },
   {
    "k": "en-short-r-idle",
-   "at": "2027-01-07T17:00:00+05:30",
+   "at": "2027-01-07T13:00:00+05:30",
    "asset": "catchthat-reel-en-r-idle.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/en-short-r-idle.jpg",
@@ -545,7 +545,7 @@
   },
   {
    "k": "en-short-r-request",
-   "at": "2027-01-07T21:00:00+05:30",
+   "at": "2027-01-07T17:00:00+05:30",
    "asset": "catchthat-reel-en-r-request.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/en-short-r-request.jpg",
@@ -563,7 +563,7 @@
   },
   {
    "k": "en-short-r-faq",
-   "at": "2027-01-08T01:00:00+05:30",
+   "at": "2027-01-07T21:00:00+05:30",
    "asset": "catchthat-reel-en-r-faq.mp4",
    "release": "catchthat-reels",
    "thumb": "sixththumbs/en-short-r-faq.jpg",

@@ -45,7 +45,7 @@
   },
   {
    "k": "fx-short-proof",
-   "at": "2027-01-03T07:00:00+05:30",
+   "at": "2027-01-02T23:00:00+05:30",
    "asset": "catchthat-fx-hi-s-proof.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/fx-short-proof.jpg",
@@ -117,7 +117,7 @@
   },
   {
    "k": "steps",
-   "at": "2027-01-03T23:00:00+05:30",
+   "at": "2027-01-03T07:00:00+05:30",
    "asset": "catchthat-hi-steps.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/steps.jpg",
@@ -134,7 +134,7 @@
   },
   {
    "k": "en-short-fx-steps",
-   "at": "2027-01-04T03:00:00+05:30",
+   "at": "2027-01-03T23:00:00+05:30",
    "asset": "catchthat-fx-en-s-steps.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/en-short-fx-steps.jpg",
@@ -152,7 +152,7 @@
   },
   {
    "k": "fx-short-steps",
-   "at": "2027-01-04T07:00:00+05:30",
+   "at": "2027-01-04T03:00:00+05:30",
    "asset": "catchthat-fx-hi-s-steps.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/fx-short-steps.jpg",
@@ -170,7 +170,7 @@
   },
   {
    "k": "en-proof",
-   "at": "2027-01-04T11:00:00+05:30",
+   "at": "2027-01-04T07:00:00+05:30",
    "asset": "catchthat-en-proof.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/en-proof.jpg",
@@ -187,7 +187,7 @@
   },
   {
    "k": "short-steps",
-   "at": "2027-01-04T15:00:00+05:30",
+   "at": "2027-01-04T11:00:00+05:30",
    "asset": "catchthat-short-steps.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/short-steps.jpg",
@@ -205,7 +205,7 @@
   },
   {
    "k": "en-short-r-gta",
-   "at": "2027-01-04T19:00:00+05:30",
+   "at": "2027-01-04T15:00:00+05:30",
    "asset": "catchthat-reel-en-r-gta.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/en-short-r-gta.jpg",
@@ -223,7 +223,7 @@
   },
   {
    "k": "en-steps",
-   "at": "2027-01-04T23:00:00+05:30",
+   "at": "2027-01-04T19:00:00+05:30",
    "asset": "catchthat-en-steps.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/en-steps.jpg",
@@ -240,7 +240,7 @@
   },
   {
    "k": "en-short-r-start",
-   "at": "2027-01-05T03:00:00+05:30",
+   "at": "2027-01-04T23:00:00+05:30",
    "asset": "catchthat-reel-en-r-start.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/en-short-r-start.jpg",
@@ -258,7 +258,7 @@
   },
   {
    "k": "en-short-games",
-   "at": "2027-01-05T07:00:00+05:30",
+   "at": "2027-01-05T03:00:00+05:30",
    "asset": "catchthat-en-short-games.mp4",
    "release": "reels-queue",
    "thumb": "fifththumbs/en-short-games.jpg",
@@ -276,7 +276,7 @@
   },
   {
    "k": "en-short-r-rates",
-   "at": "2027-01-05T11:00:00+05:30",
+   "at": "2027-01-05T07:00:00+05:30",
    "asset": "catchthat-reel-en-r-rates.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/en-short-r-rates.jpg",
@@ -294,7 +294,7 @@
   },
   {
    "k": "en-games",
-   "at": "2027-01-05T15:00:00+05:30",
+   "at": "2027-01-05T11:00:00+05:30",
    "asset": "catchthat-en-games.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/en-games.jpg",
@@ -311,7 +311,7 @@
   },
   {
    "k": "en-short-r-quests",
-   "at": "2027-01-05T19:00:00+05:30",
+   "at": "2027-01-05T15:00:00+05:30",
    "asset": "catchthat-reel-en-r-quests.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/en-short-r-quests.jpg",
@@ -329,7 +329,7 @@
   },
   {
    "k": "en-short-steps",
-   "at": "2027-01-05T23:00:00+05:30",
+   "at": "2027-01-05T19:00:00+05:30",
    "asset": "catchthat-en-short-steps.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/en-short-steps.jpg",
@@ -347,7 +347,7 @@
   },
   {
    "k": "en-short-r-mistakes",
-   "at": "2027-01-06T03:00:00+05:30",
+   "at": "2027-01-05T23:00:00+05:30",
    "asset": "catchthat-reel-en-r-mistakes.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/en-short-r-mistakes.jpg",
@@ -365,7 +365,7 @@
   },
   {
    "k": "en-short-proof",
-   "at": "2027-01-06T07:00:00+05:30",
+   "at": "2027-01-06T03:00:00+05:30",
    "asset": "catchthat-en-short-proof.mp4",
    "release": "reels-queue",
    "thumb": "fifththumbs/en-short-proof.jpg",
@@ -383,7 +383,7 @@
   },
   {
    "k": "en-short-r-cashout",
-   "at": "2027-01-06T11:00:00+05:30",
+   "at": "2027-01-06T07:00:00+05:30",
    "asset": "catchthat-reel-en-r-cashout.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/en-short-r-cashout.jpg",
@@ -401,7 +401,7 @@
   },
   {
    "k": "en-short-friend",
-   "at": "2027-01-06T15:00:00+05:30",
+   "at": "2027-01-06T11:00:00+05:30",
    "asset": "catchthat-en-short-friend.mp4",
    "release": "reels-queue",
    "thumb": "fifththumbs/en-short-friend.jpg",
@@ -419,7 +419,7 @@
   },
   {
    "k": "en-short-r-weekly",
-   "at": "2027-01-06T19:00:00+05:30",
+   "at": "2027-01-06T15:00:00+05:30",
    "asset": "catchthat-reel-en-r-weekly.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/en-short-r-weekly.jpg",
@@ -437,7 +437,7 @@
   },
   {
    "k": "en-short-r-honest",
-   "at": "2027-01-06T23:00:00+05:30",
+   "at": "2027-01-06T19:00:00+05:30",
    "asset": "catchthat-reel-en-r-honest.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/en-short-r-honest.jpg",
@@ -455,7 +455,7 @@
   },
   {
    "k": "en-short-r-math",
-   "at": "2027-01-07T03:00:00+05:30",
+   "at": "2027-01-06T23:00:00+05:30",
    "asset": "catchthat-reel-en-r-math.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/en-short-r-math.jpg",
@@ -473,7 +473,7 @@
   },
   {
    "k": "en-short-r-free",
-   "at": "2027-01-07T07:00:00+05:30",
+   "at": "2027-01-07T03:00:00+05:30",
    "asset": "catchthat-reel-en-r-free.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/en-short-r-free.jpg",
@@ -491,7 +491,7 @@
   },
   {
    "k": "en-short-r-best",
-   "at": "2027-01-07T11:00:00+05:30",
+   "at": "2027-01-07T07:00:00+05:30",
    "asset": "catchthat-reel-en-r-best.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/en-short-r-best.jpg",
@@ -509,7 +509,7 @@
   },
   {
    "k": "en-short-r-safety",
-   "at": "2027-01-07T15:00:00+05:30",
+   "at": "2027-01-07T11:00:00+05:30",
    "asset": "catchthat-reel-en-r-safety.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/en-short-r-safety.jpg",
@@ -527,7 +527,7 @@
   },
   {
    "k": "en-short-r-idle",
-   "at": "2027-01-07T19:00:00+05:30",
+   "at": "2027-01-07T15:00:00+05:30",
    "asset": "catchthat-reel-en-r-idle.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/en-short-r-idle.jpg",
@@ -545,7 +545,7 @@
   },
   {
    "k": "en-short-r-request",
-   "at": "2027-01-07T23:00:00+05:30",
+   "at": "2027-01-07T19:00:00+05:30",
    "asset": "catchthat-reel-en-r-request.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/en-short-r-request.jpg",
@@ -563,7 +563,7 @@
   },
   {
    "k": "en-short-r-faq",
-   "at": "2027-01-08T03:00:00+05:30",
+   "at": "2027-01-07T23:00:00+05:30",
    "asset": "catchthat-reel-en-r-faq.mp4",
    "release": "catchthat-reels",
    "thumb": "fifththumbs/en-short-r-faq.jpg",
