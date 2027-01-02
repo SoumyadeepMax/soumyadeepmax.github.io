@@ -1,6 +1,6 @@
-"""Upload the CatchThat videos that are still missing on the fourth channel, or with the argument "fifth" on the fifth channel
-(Frost Slayer, fifthqueue.json). GitHub Actions, about hourly. YouTube allows a channel only so many uploads a day (about 10 on
-the fourth), so each run sends what it can and stops at the limit.
+"""Upload the CatchThat videos that are still missing on the fourth channel, or with the argument "fifth" or "sixth" on that channel
+(Frost Slayer, fifthqueue.json; ShortPop, sixthqueue.json). GitHub Actions, about hourly. YouTube allows a channel only so many uploads a day (about 10 on
+the fourth, about 7 on the fifth), so each run sends what it can and stops at the limit.
 Nothing is stored: a video counts as done when its title is already among the channel's own uploads, so none goes up twice."""
 import json, os, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone

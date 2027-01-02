@@ -1,0 +1,22 @@
+name: CatchThat sixth channel
+# Uploads the CatchThat videos to the sixth channel (ShortPop, sixthqueue.json) as its daily limit allows. Started about hourly by the Autopost timer.
+on:
+  schedule:
+    - cron: "57 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: catchsixth
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q google-api-python-client google-auth
+      - env:
+          YT_COMMENT_SIXTH: ${{ secrets.YT_COMMENT_SIXTH }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/upload_fourth.py sixth --go

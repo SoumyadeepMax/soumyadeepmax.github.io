@@ -18,15 +18,22 @@ load = lambda: json.loads(Path("catchcomments.json").read_text(encoding="utf-8")
 CFG = load()
 now = lambda: datetime.now(timezone.utc)
 
+QS = {w: {datetime.fromisoformat(v["at"]) for v in json.loads(Path(w + "queue.json").read_text(encoding="utf-8"))["videos"]} for w in ("fifth", "sixth") if Path(w + "queue.json").exists()}   # these two post from their own lists, at their own times
+ENG = lambda: set(map(datetime.fromisoformat, CFG["slots"].get("english", [])))
+
+def grid(s):
+    a, b = (datetime.fromisoformat(x) for x in (CFG["slots"]["first"], CFG["slots"]["last"]))
+    return a <= s <= b and not (s - a) % timedelta(hours=CFG["slots"]["hours"])
+
 def next_slot(t):
     a, b = (datetime.fromisoformat(x) for x in (CFG["slots"]["first"], CFG["slots"]["last"]))
     s = a
     while s <= b and s < t: s += timedelta(hours=CFG["slots"]["hours"])
-    extra = [x for x in map(datetime.fromisoformat, CFG['slots'].get('english', [])) if x >= t]
+    extra = [x for x in ENG().union(*QS.values()) if x >= t]
     return min(([s] if s <= b else []) + extra, default=None)
 
 YT = {}
-for who, env in (("plotpop", "YT_COMMENT_PLOTPOP"), ("noodleton", "YT_COMMENT_NOODLETON"), ("gamerrush", "YT_COMMENT_GAMERRUSH"), ("fourth", "YT_COMMENT_FOURTH"), ("fifth", "YT_COMMENT_FIFTH")):
+for who, env in (("plotpop", "YT_COMMENT_PLOTPOP"), ("noodleton", "YT_COMMENT_NOODLETON"), ("gamerrush", "YT_COMMENT_GAMERRUSH"), ("fourth", "YT_COMMENT_FOURTH"), ("fifth", "YT_COMMENT_FIFTH"), ("sixth", "YT_COMMENT_SIXTH")):
     if not os.environ.get(env): print(who, "no sign-in"); continue
     try:
         c = Credentials.from_authorized_user_info(json.loads(os.environ[env])); c.refresh(Request())
@@ -44,7 +51,7 @@ def videos(who):
     if who == "plotpop":
         for f in Path("ytposted").glob("catchthat-*.json"):
             V.setdefault(json.loads(f.read_text(encoding="utf-8"))["id"], f.stem.removeprefix("catchthat-"))
-    if who in ("fourth", "fifth"):   # uploaded online a few at a time: find them by title among the channel's own uploads
+    if who in ("fourth", "fifth", "sixth"):   # uploaded online a few at a time: find them by title among the channel's own uploads
         T = {n: v["k"] for v in json.loads(Path(who + "queue.json").read_text(encoding="utf-8"))["videos"] for n in (v["title"], v.get("was")) if n}
         for x in YT[who].playlistItems().list(part="snippet", playlistId="UU" + CFG[who]["channel"][2:], maxResults=50).execute()["items"]:
             if x["snippet"]["title"] in T: V.setdefault(x["snippet"]["resourceId"]["videoId"], T[x["snippet"]["title"]])
@@ -86,7 +93,8 @@ if slot and "--nowait" not in sys.argv and slot - now() < timedelta(minutes=WAIT
     print("waiting for the release at", slot.isoformat(), flush=True)
     time.sleep(max(0, (slot - now()).total_seconds()))
     if os.environ.get("GITHUB_ACTIONS"): subprocess.run(["git", "pull", "-q"]); CFG = load()
-    left, end = set(YT) - ({'fourth'} if slot in map(datetime.fromisoformat, CFG['slots'].get('english', [])) else set()), slot + timedelta(minutes=12)
+    left = {w for w in YT if (slot in QS[w] if w in QS else (grid(slot) or slot in ENG()) and not (w == 'fourth' and slot in ENG()))}   # only channels with a video due now
+    end = slot + timedelta(minutes=12)
     while left and now() < end:
         r = {w: safe(w) for w in list(left)}
         left -= {w for w, (n, f) in r.items() if n and not f}

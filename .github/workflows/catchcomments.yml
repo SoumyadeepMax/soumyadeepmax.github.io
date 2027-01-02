@@ -25,4 +25,5 @@ jobs:
           YT_COMMENT_GAMERRUSH: ${{ secrets.YT_COMMENT_GAMERRUSH }}
           YT_COMMENT_FOURTH: ${{ secrets.YT_COMMENT_FOURTH }}
           YT_COMMENT_FIFTH: ${{ secrets.YT_COMMENT_FIFTH }}
+          YT_COMMENT_SIXTH: ${{ secrets.YT_COMMENT_SIXTH }}
         run: python3 tools/catch_comments.py --go

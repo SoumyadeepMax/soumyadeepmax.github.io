@@ -1,11 +1,11 @@
-"""Answer viewers' questions on the CatchThat videos of all five channels (GitHub Actions, about hourly).
+"""Answer viewers' questions on the CatchThat videos of all six channels (GitHub Actions, about hourly).
 Kept narrow on purpose, because mass link replies break YouTube's spam rules: only CatchThat videos, only comments that ask something
 we have a true answer to, one reply per person per video, at most MAX per channel per run, never to our own channels or comments with links."""
 import json, os, re, sys, zlib
 from datetime import datetime, timedelta, timezone
 
 LINK, MAX, GO = "https://catchthat.live/i/C0oOeC29", 5, "--go" in sys.argv
-WHO = {"plotpop": "UCboSDCOTc9hdqTETN9szHfw", "noodleton": "UCjeSQ0pP_QOBea1WO9Zkxsw", "gamerrush": "UCijdPCsULnHkpu5pasxsn8w", "fourth": "UCFx-E6UcX3shY7-FYRKAslw", "fifth": "UC57PaAOreSrOtpbyQ-A7nZQ"}
+WHO = {"plotpop": "UCboSDCOTc9hdqTETN9szHfw", "noodleton": "UCjeSQ0pP_QOBea1WO9Zkxsw", "gamerrush": "UCijdPCsULnHkpu5pasxsn8w", "fourth": "UCFx-E6UcX3shY7-FYRKAslw", "fifth": "UC57PaAOreSrOtpbyQ-A7nZQ", "sixth": "UCGOmqVjSUqjL5QhpS2TII6g"}
 RUDE = re.compile(r"https?://|www\.|t\.me|telegram|whatsapp|\b(mc|bc|bkl|chutiya|madarchod|bhenchod|fuck|bitch)\b", re.I)
 # problems of people who already have the app come first: the owner's own answers, without the link. None = leave it to the owner
 HELP = "https://discord.com/invite/hyNdfSJdfD"   # CatchThat's Discord, from the owner 1 Jan 2027
