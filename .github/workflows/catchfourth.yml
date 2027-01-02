@@ -5,7 +5,7 @@ on:
     - cron: "17 */4 * * *"   # only a spare: the Autopost timer starts this job every hour
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: catchfourth
   cancel-in-progress: false

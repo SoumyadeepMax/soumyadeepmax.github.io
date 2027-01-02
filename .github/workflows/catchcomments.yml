@@ -21,9 +21,9 @@ jobs:
       - run: pip install -q google-api-python-client google-auth
       - env:
           YT_COMMENT_PLOTPOP: ${{ secrets.YT_COMMENT_PLOTPOP }}
-          YT_COMMENT_NOODLETON: ${{ secrets.YT_COMMENT_NOODLETON }}
-          YT_COMMENT_GAMERRUSH: ${{ secrets.YT_COMMENT_GAMERRUSH }}
-          YT_COMMENT_FOURTH: ${{ secrets.YT_COMMENT_FOURTH }}
+          YT_COMMENT_NOODLETON: ${{ secrets.YT_COMMENT_NOODLETON_B || secrets.YT_COMMENT_NOODLETON }}   # _B: the same channel signed in through PlotPop's Google project, whose daily allowance has room
+          YT_COMMENT_GAMERRUSH: ${{ secrets.YT_COMMENT_GAMERRUSH_B || secrets.YT_COMMENT_GAMERRUSH }}   # _B: the same channel signed in through PlotPop's Google project, whose daily allowance has room
+          YT_COMMENT_FOURTH: ${{ secrets.YT_COMMENT_FOURTH_B || secrets.YT_COMMENT_FOURTH }}   # _B: the same channel signed in through PlotPop's Google project, whose daily allowance has room
           YT_COMMENT_FIFTH: ${{ secrets.YT_COMMENT_FIFTH }}
           YT_COMMENT_SIXTH: ${{ secrets.YT_COMMENT_SIXTH }}
         run: python3 tools/catch_comments.py --go

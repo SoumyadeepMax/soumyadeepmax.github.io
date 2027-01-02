@@ -2,8 +2,6 @@ name: CatchThat leftover edits
 # 2 to 6 January 2027 only: replace the videos that show the app's name (tools/catch_swap.py). The daily allowance refills at 13:30 in India.
 on:
   schedule:
-    - cron: "12,42 8-13 2 1 *"
-    - cron: "12 14-19 2 1 *"
     - cron: "12 8-19 3-5 1 *"
   workflow_dispatch:
 permissions:
