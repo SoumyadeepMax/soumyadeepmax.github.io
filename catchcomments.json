@@ -50,7 +50,11 @@
    "8l-gDOfueYY": "en-short-r-faq",
    "79biY6VyQyQ": "en-short-r-rates",
    "d1r7zruq498": "en-short-r-rejected",
-   "29fcRU7yxmM": "en-short-r-start"
+   "29fcRU7yxmM": "en-short-r-start",
+   "C3rs7CAV8VM": "en-short-r-honest",
+   "obnAwhaP4w8": "en-short-r-hard",
+   "6Dg3BboA1BE": "en-short-r-math",
+   "KqWQK-53P1o": "en-short-r-free"
   }
  },
  "noodleton": {
@@ -101,7 +105,12 @@
    "yzwA_pjeC_w": "en-short-r-start",
    "zFkx5x7g1MI": "en-short-r-mistakes",
    "o_yWAWPkIhs": "en-short-r-cashout",
-   "KpgJFSGpb2w": "en-short-r-weekly"
+   "KpgJFSGpb2w": "en-short-r-weekly",
+   "mfK9PlbO-pk": "en-short-r-cs2",
+   "Gr_yS4oeHC0": "en-short-r-best",
+   "KxIiVrvYS9Y": "en-short-r-idle",
+   "3C5f1W3Ax1k": "en-short-r-safety",
+   "Rriqg3qnMWE": "en-short-r-quit"
   }
  },
  "slots": {
@@ -127,7 +136,11 @@
    "2027-01-04T23:00:00+05:30",
    "2027-01-05T03:00:00+05:30",
    "2027-01-05T07:00:00+05:30",
-   "2027-01-05T11:00:00+05:30"
+   "2027-01-05T11:00:00+05:30",
+   "2027-01-05T15:00:00+05:30",
+   "2027-01-05T19:00:00+05:30",
+   "2027-01-05T23:00:00+05:30",
+   "2027-01-06T03:00:00+05:30"
   ]
  },
  "gamerrush": {
@@ -175,7 +188,12 @@
    "gfrHm3z5u6c": "en-short-r-weekly",
    "-KIfYga753U": "en-short-r-quests",
    "OPMBoTr9MdY": "en-short-r-privacy",
-   "rzF9AMk10sU": "en-short-r-referral"
+   "rzF9AMk10sU": "en-short-r-referral",
+   "1o892wg20b4": "en-short-r-party",
+   "LX8Um_mTsjc": "en-short-r-wait",
+   "nFl5SBGqcaY": "en-short-r-upload",
+   "wo694cwavB8": "en-short-r-plan",
+   "fwwVx2KJe9g": "en-short-r-rules"
   }
  },
  "fourth": {
