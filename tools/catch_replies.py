@@ -10,6 +10,9 @@ RUDE = re.compile(r"https?://|www\.|t\.me|telegram|whatsapp|\b(mc|bc|bkl|chutiya
 # problems of people who already have the app come first: the owner's own answers, without the link. None = leave it to the owner
 HELP = "https://discord.com/invite/hyNdfSJdfD"   # CatchThat's Discord, from the owner 1 Jan 2027
 FIX = [
+ # reports of harm, non-payment or copyright never get a sales answer or the link: the owner reads them (2 Jan 2027, a viewer who said his accounts were stolen got the link)
+ (r"\b(hack\w*|stol\w*|steal\w*|theft|chori|virus\w*|malware|trojan|compromised|phish\w*|lost (my|all)|accounts? (is |are )?(gone|lost)|without (my )?permission|copyright|delete this video)\b|हैक|चोरी|वायरस", None),
+ (r"\b(it'?s|its|is|this|totally|definitely|ye|yeh)\b[^?]*\b(fake|scam\w*|fraud)\b[^?]*$|don'?t (trust|waste)|\b(got nothing|no payout|not? (get|got|paid|pay)|didn'?t (get|pay)|0 dollars?)\b", None),
  (r"\b(download|install)\b.*\b(not|nahi|nhi|isn'?t|can'?t|problem|issue|error)\b|\b(not|nahi|nhi|can'?t)\b.*\b(download|install)\b|send to (my )?pc", "Download button sirf Windows PC par chalta hai. Phone par 'Send to my PC' dabao, link apne PC par bhejo aur wahan se download karo."),
  (r"\b(proof|screenshot|payment proof)\b|प्रूफ", None),
  (r"\bearn\b.*\b(unavailable|not (available|working)|nahi|nhi|error|disabled?)\b", "Discord se sign in karo, account kam se kam 7 din purana hona chahiye. Naya account hai to purana Discord account use karo ya 7 din wait karo. Agar kisi aur tareeke se sign in kiya tha, to app uninstall karke dobara Discord se sign in karo."),
