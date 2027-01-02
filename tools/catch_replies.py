@@ -102,7 +102,9 @@ def run(who, tok):
 
 if __name__ == "__main__":
     bad = 0
+    REST = json.load(open("allowance.json")) if os.path.exists("allowance.json") else {}   # channels whose Google allowance is nearly used up: the link comments come first
     for w in WHO:
+        if REST.get(w) and datetime.now(timezone.utc) < datetime.fromisoformat(REST[w]): print(w, "resting until", REST[w], flush=True); continue
         tok = os.environ.get("YT_COMMENT_" + w.upper())
         if not tok: print(w, "no sign-in"); continue
         try: run(w, tok)

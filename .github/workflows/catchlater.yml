@@ -19,11 +19,11 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install -q google-api-python-client google-auth
       - env:
-          YT_COMMENT_NOODLETON: ${{ secrets.YT_COMMENT_NOODLETON_B || secrets.YT_COMMENT_NOODLETON }}
+          YT_COMMENT_NOODLETON: ${{ secrets.YT_COMMENT_NOODLETON }}   # the first sign-in on purpose: PlotPop's Google project carries the link comments of five channels
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/upload_fourth.py noodleton --go
       - if: always()
         env:
-          YT_COMMENT_GAMERRUSH: ${{ secrets.YT_COMMENT_GAMERRUSH_B || secrets.YT_COMMENT_GAMERRUSH }}
+          YT_COMMENT_GAMERRUSH: ${{ secrets.YT_COMMENT_GAMERRUSH }}
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/upload_fourth.py gamerrush --go

@@ -18,6 +18,8 @@ WHO = next((a for a in sys.argv[1:] if not a.startswith("-")), "fourth")
 Q = json.loads(Path(WHO + "queue.json").read_text(encoding="utf-8"))
 now = lambda: datetime.now(timezone.utc)
 if now() > datetime.fromisoformat(Q["stop"]): sys.exit(print("finished: past the last day"))
+REST = (json.loads(Path("allowance.json").read_text()) if Path("allowance.json").exists() else {}).get(WHO)   # see allowance.json: no call to Google before this time
+if REST and now() < datetime.fromisoformat(REST) and "--force" not in sys.argv: sys.exit(print("resting until", REST, "- this channel's Google allowance is nearly used up and the link comments come first"))
 c = Credentials.from_authorized_user_info(json.loads(os.environ["YT_COMMENT_" + WHO.upper()])); c.refresh(Request())
 yt = build("youtube", "v3", credentials=c, cache_discovery=False)
 if os.environ.get("GITHUB_ACTIONS") and WHO != "fourth": time.sleep(75)   # a run that starts right after another must find that run's last upload in the list
