@@ -7,7 +7,7 @@ on:
     - cron: "*/10 * * * *"
   push:
     branches: [main]
-    paths: ["queue/**", "thqueue/**", "bsqueue/**", "pinqueue/**", "ytqueue/**"]
+    paths: ["queue/**", "nqueue/**", "thqueue/**", "bsqueue/**", "pinqueue/**", "ytqueue/**"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -25,6 +25,7 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          N_IG_TOKEN: ${{ secrets.N_IG_TOKEN }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}

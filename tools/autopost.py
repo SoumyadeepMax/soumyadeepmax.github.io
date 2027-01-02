@@ -10,10 +10,10 @@ from pathlib import Path
 
 BUDGET = 100 * 60                 # stay well inside the job's 120-minute timeout
 START = time.time()
-POSTERS = [("queue", "tools/ig_cloud_post.py", "IG_TOKEN"), ("thqueue", "tools/threads_cloud_post.py", "THREADS_TOKEN"),
+POSTERS = [("queue", "tools/ig_cloud_post.py", "IG_TOKEN"), ("nqueue", "tools/ig_noodleton_post.py", "N_IG_TOKEN"), ("thqueue", "tools/threads_cloud_post.py", "THREADS_TOKEN"),
            ("bsqueue", "tools/bluesky_cloud_post.py", "BSKY_APP_PASSWORD"),
            ("pinqueue", "tools/pin_cloud_post.py", "PIN_TOKEN"), ("dmqueue", "tools/dm_cloud_post.py", "DM_SECRET")]
-SAVE = ["queue", "posted", "thqueue", "thposted", "bsqueue", "bsposted", "pinqueue", "pinposted", "dmqueue", "dmposted", "fbqueue", "fbposted", "ytqueue", "ytposted"]
+SAVE = ["queue", "posted", "nqueue", "nposted", "thqueue", "thposted", "bsqueue", "bsposted", "pinqueue", "pinposted", "dmqueue", "dmposted", "fbqueue", "fbposted", "ytqueue", "ytposted"]
 
 
 def sh(*a, check=False):

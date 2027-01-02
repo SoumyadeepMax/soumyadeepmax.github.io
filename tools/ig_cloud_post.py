@@ -11,6 +11,7 @@ from assets import release_asset
 
 API = "https://graph.facebook.com/v23.0"
 TOKEN, USER = os.environ["IG_TOKEN"], os.environ["IG_USER_ID"]
+QD, PD = os.environ.get("IG_QUEUE", "queue"), os.environ.get("IG_POSTED", "posted")   # a second account uses its own folders (tools/ig_noodleton_post.py)
 
 
 def call(method, url, params):
@@ -40,8 +41,8 @@ def post(q):
 
 
 now = datetime.now(timezone.utc)
-Path("posted").mkdir(exist_ok=True)
-for f in sorted(Path("queue").glob("*.json")):
+Path(PD).mkdir(exist_ok=True)
+for f in sorted(Path(QD).glob("*.json"), key=lambda f: json.loads(f.read_text(encoding="utf-8"))["due"]):
     q = json.loads(f.read_text(encoding="utf-8"))
     if datetime.fromisoformat(q["due"]) > now:
         continue
@@ -53,12 +54,12 @@ for f in sorted(Path("queue").glob("*.json")):
         q["last_error"] = str(e)
         print(f"  failed ({q['failures']}): {e}", flush=True)
         if q["failures"] >= 3:
-            Path("posted", f.name).write_text(json.dumps({"status": "failed", "error": str(e), "due": q["due"]}, indent=2))
+            Path(PD, f.name).write_text(json.dumps({"status": "failed", "error": str(e), "due": q["due"]}, indent=2))
             f.unlink()
         else:
             f.write_text(json.dumps(q, indent=2, ensure_ascii=False), encoding="utf-8")
         continue
-    Path("posted", f.name).write_text(json.dumps({"status": "posted", "id": mid, "permalink": link, "due": q["due"],
+    Path(PD, f.name).write_text(json.dumps({"status": "posted", "id": mid, "permalink": link, "due": q["due"],
                                                   "posted": datetime.now(timezone.utc).isoformat()}, indent=2))
     f.unlink()
     if q.get("comment"):   # first comment (CatchThat Shorts: where the link is); a failure never affects the post
