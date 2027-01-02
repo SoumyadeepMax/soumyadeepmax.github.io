@@ -1,20 +1,4 @@
 {
- "noodleton": {
-  "-mKz3CBLTso": "en-short-games",
-  "ybAnDTFJUzA": "en-games",
-  "efO0BY1lhwA": "en-short-friend",
-  "627C_K5dRMk": "en-short-proof",
-  "Eye4Ip_fgRM": "steps",
-  "FaaAur-8wAQ": "short-steps",
-  "8qFat3J2luo": "en-short-steps"
- },
- "gamerrush": {
-  "9rIbNBxPQdI": "en-proof",
-  "rCJ1Iky_EXs": "en-short-friend",
-  "ifqpq2cPlGY": "en-games",
-  "i66-mc2r0TI": "en-short-proof",
-  "OpuKenRKGJE": "steps",
-  "spyvnhvGBds": "short-steps",
-  "Wjp8615EF64": "en-short-steps"
- }
+ "noodleton": {},
+ "gamerrush": {}
 }
